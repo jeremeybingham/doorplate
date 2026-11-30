@@ -1,5 +1,5 @@
 // Compiled by `npm run types` (tsc --noEmit): the declared types must accept normal use of the package.
-import { init, ParseError, type AddressType, type ParseResult, type Parser } from "../src/index.js";
+import { init, LayerError, ParseError, type AddressType, type CustomLayer, type ParseResult, type Parser } from "../src/index.js";
 
 const dp = await init();
 const r: ParseResult = dp.parse("123 N Main St, Austin TX 78701");
@@ -32,3 +32,9 @@ fl.tag("12 Oak Cr, Tampa");
 fl.free();
 const isParseError: boolean = new ParseError("x") instanceof Error;
 void [kind, kindName, street, tokens, st, isParseError];
+const layer: CustomLayer = dp.loadLayer({ layer: 'name = "x"\nversion = "1"\n', aliases: null });
+const county: Parser = dp.parser({ defaultState: "FL", customLayer: layer });
+const used = county.parse("1 Main St");
+if (!("error" in used)) void used.provenance.custom_layer?.fingerprint;
+const problems: string[] = new LayerError("x").problems;
+void [layer.counts, county.customLayer, problems];

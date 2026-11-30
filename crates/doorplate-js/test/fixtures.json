@@ -1923,5 +1923,412 @@
     }
    ]
   }
- ]
+ ],
+ "custom_layer": {
+  "files": {
+   "layer": "name = \"riverbend-demo\"\nversion = \"1\"\nnotes = \"A demo layer for Riverbend County, an invented county in Washington state. Every spelling, place and ZIP is invented.\"\n",
+   "aliases": "# Spellings the invented Riverbend County export uses that the shipped tables do not know.\n\n[[suffix]]\nabbr = \"TRL\"\nspellings = [\"TRAYL\"]\nevidence = \"invented Riverbend export: 41 lines like `120 FERN HOLLOW TRAYL`\"\n\n[[suffix]]\nabbr = \"LN\"\nspellings = [\"LANNE\"]\nkind = \"variant\"              # standard where this county works, so no non_standard_abbreviation warning\nevidence = \"invented Riverbend export: the county's road list spells every lane this way\"\n\n[[unit]]\nabbr = \"STE\"\nspellings = [\"SUITT\"]\nevidence = \"invented Riverbend export: 9 lines like `300 MILL ST SUITT 2`\"\n\n[[directional]]\nabbr = \"N\"\nspellings = [\"NRTH\"]\nevidence = \"invented Riverbend export: 14 lines like `88 NRTH LANTERN RD`\"\n\n[[words]]\nlist = \"country\"\nwords = [\"RIVERBEND TERRITORY\"]\nevidence = \"invented Riverbend export: a trailing country-like word the mail merge adds\"\n",
+   "places": "# Places the national list lacks. Invented.\nstate\tname\tcounty\tkind\tvariants\tevidence\nWA\tFERN HOLLOW\tRIVERBEND\tplace\tFERN HOLOW\tinvented Riverbend export: 212 lines\nWA\tLANTERN PORT\tRIVERBEND\tmunicipality\tLANTRN PORT\tinvented Riverbend export: 530 lines\n",
+   "zips": "zip\tstate\tplace\tshared\tevidence\n98991\tWA\tLANTERN PORT\tFERN HOLLOW\tinvented Riverbend export: both places use this ZIP\n"
+  },
+  "check": {
+   "name": "riverbend-demo",
+   "version": "1",
+   "fingerprint": "ae19ce146a5fcf10",
+   "counts": {
+    "suffix spellings": 2,
+    "unit spellings": 1,
+    "directional spellings": 1,
+    "words": 1,
+    "places": 2,
+    "place spellings": 2,
+    "ZIPs": 1
+   }
+  },
+  "rows": [
+   {
+    "input": "120 Fern Hollow Trayl, Fern Holow, WA 98991",
+    "record": {
+     "input": "120 Fern Hollow Trayl, Fern Holow, WA 98991",
+     "components": {
+      "street_number": "120",
+      "street_name": "FERN HOLLOW",
+      "street_suffix": "TRL",
+      "city": "FERN HOLOW",
+      "state": "WA",
+      "zip5": "98991"
+     },
+     "warnings": [
+      "non_standard_abbreviation"
+     ],
+     "unparsed": null,
+     "key": "k6:S|120||FERN HOLLOW|TRL||WA|98991",
+     "key_unit": "k6:S|120||FERN HOLLOW|TRL||WA|98991||",
+     "slug": "120-fern-hollow-trl-fern-holow-wa-98991",
+     "usps": {
+      "line1": "120 FERN HOLLOW TRL",
+      "line2": null,
+      "last_line": "FERN HOLOW WA 98991"
+     },
+     "reso": {
+      "StreetNumber": "120",
+      "StreetNumberNumeric": "120",
+      "StreetName": "FERN HOLLOW",
+      "StreetSuffix": "TRL",
+      "City": "FERN HOLOW",
+      "StateOrProvince": "WA",
+      "PostalCode": "98991",
+      "UnparsedAddress": "120 FERN HOLLOW TRL, FERN HOLOW, WA 98991"
+     },
+     "place": {
+      "name": "FERN HOLLOW",
+      "state": "WA",
+      "county": "RIVERBEND",
+      "kind": "place",
+      "source": "variant"
+     },
+     "provenance": {
+      "library_version": "0.7.2",
+      "custom_layer": {
+       "name": "riverbend-demo",
+       "version": "1",
+       "fingerprint": "ae19ce146a5fcf10"
+      }
+     }
+    },
+    "tag": {
+     "input": "120 Fern Hollow Trayl, Fern Holow, WA 98991",
+     "tag": {
+      "AddressNumber": "120",
+      "StreetName": "Fern Hollow",
+      "StreetNamePostType": "Trayl",
+      "PlaceName": "Fern Holow",
+      "StateName": "WA",
+      "ZipCode": "98991"
+     },
+     "address_type": "street",
+     "usaddress_type": "Street Address",
+     "repeated_labels": []
+    }
+   },
+   {
+    "input": "5 Pine Lanne, Lantrn Port, WA",
+    "record": {
+     "input": "5 Pine Lanne, Lantrn Port, WA",
+     "components": {
+      "street_number": "5",
+      "street_name": "PINE",
+      "street_suffix": "LN",
+      "city": "LANTRN PORT",
+      "state": "WA"
+     },
+     "warnings": [
+      "missing_zip"
+     ],
+     "unparsed": null,
+     "key": "k6n:S|5||PINE|LN||WA|",
+     "key_unit": "k6n:S|5||PINE|LN||WA|||",
+     "slug": "5-pine-ln-lantrn-port-wa",
+     "usps": {
+      "line1": "5 PINE LN",
+      "line2": null,
+      "last_line": "LANTRN PORT WA"
+     },
+     "reso": {
+      "StreetNumber": "5",
+      "StreetNumberNumeric": "5",
+      "StreetName": "PINE",
+      "StreetSuffix": "LN",
+      "City": "LANTRN PORT",
+      "StateOrProvince": "WA",
+      "UnparsedAddress": "5 PINE LN, LANTRN PORT, WA"
+     },
+     "place": {
+      "name": "LANTERN PORT",
+      "state": "WA",
+      "county": "RIVERBEND",
+      "kind": "municipality",
+      "source": "variant"
+     },
+     "provenance": {
+      "library_version": "0.7.2",
+      "custom_layer": {
+       "name": "riverbend-demo",
+       "version": "1",
+       "fingerprint": "ae19ce146a5fcf10"
+      }
+     }
+    },
+    "tag": {
+     "input": "5 Pine Lanne, Lantrn Port, WA",
+     "tag": {
+      "AddressNumber": "5",
+      "StreetName": "Pine",
+      "StreetNamePostType": "Lanne",
+      "PlaceName": "Lantrn Port",
+      "StateName": "WA"
+     },
+     "address_type": "street",
+     "usaddress_type": "Street Address",
+     "repeated_labels": []
+    }
+   },
+   {
+    "input": "88 Nrth Lantern Rd Sute 4, Lantern Port WA 98991",
+    "record": {
+     "input": "88 Nrth Lantern Rd Sute 4, Lantern Port WA 98991",
+     "components": {
+      "street_number": "88",
+      "street_dir_prefix": "N",
+      "street_name": "LANTERN",
+      "street_suffix": "RD",
+      "unit_type": "STE",
+      "unit_number": "4",
+      "city": "LANTERN PORT",
+      "state": "WA",
+      "zip5": "98991"
+     },
+     "warnings": [
+      "non_standard_abbreviation"
+     ],
+     "unparsed": null,
+     "key": "k6:S|88|N|LANTERN|RD||WA|98991",
+     "key_unit": "k6:S|88|N|LANTERN|RD||WA|98991|4|",
+     "slug": "88-n-lantern-rd-ste-4-lantern-port-wa-98991",
+     "usps": {
+      "line1": "88 N LANTERN RD STE 4",
+      "line2": null,
+      "last_line": "LANTERN PORT WA 98991"
+     },
+     "reso": {
+      "StreetNumber": "88",
+      "StreetNumberNumeric": "88",
+      "StreetDirPrefix": "N",
+      "StreetName": "LANTERN",
+      "StreetSuffix": "RD",
+      "UnitNumber": "STE 4",
+      "City": "LANTERN PORT",
+      "StateOrProvince": "WA",
+      "PostalCode": "98991",
+      "UnparsedAddress": "88 N LANTERN RD STE 4, LANTERN PORT, WA 98991"
+     },
+     "place": {
+      "name": "LANTERN PORT",
+      "state": "WA",
+      "county": "RIVERBEND",
+      "kind": "municipality",
+      "source": "name"
+     },
+     "provenance": {
+      "library_version": "0.7.2",
+      "custom_layer": {
+       "name": "riverbend-demo",
+       "version": "1",
+       "fingerprint": "ae19ce146a5fcf10"
+      }
+     }
+    },
+    "tag": {
+     "input": "88 Nrth Lantern Rd Sute 4, Lantern Port WA 98991",
+     "tag": {
+      "AddressNumber": "88",
+      "StreetNamePreDirectional": "Nrth",
+      "StreetName": "Lantern",
+      "StreetNamePostType": "Rd",
+      "OccupancyType": "Sute",
+      "OccupancyIdentifier": "4",
+      "PlaceName": "Lantern Port",
+      "StateName": "WA",
+      "ZipCode": "98991"
+     },
+     "address_type": "street",
+     "usaddress_type": "Street Address",
+     "repeated_labels": []
+    }
+   },
+   {
+    "input": "9 Oak St 98991 Riverbend Territory",
+    "record": {
+     "input": "9 Oak St 98991 Riverbend Territory",
+     "components": {
+      "street_number": "9",
+      "street_name": "OAK",
+      "street_suffix": "ST",
+      "zip5": "98991"
+     },
+     "warnings": [
+      "missing_city",
+      "missing_state",
+      "country_ignored"
+     ],
+     "unparsed": null,
+     "key": "k6n:S|9||OAK|ST|||98991",
+     "key_unit": "k6n:S|9||OAK|ST|||98991||",
+     "slug": "9-oak-st-98991",
+     "usps": {
+      "line1": "9 OAK ST",
+      "line2": null,
+      "last_line": "98991"
+     },
+     "reso": {
+      "StreetNumber": "9",
+      "StreetNumberNumeric": "9",
+      "StreetName": "OAK",
+      "StreetSuffix": "ST",
+      "PostalCode": "98991",
+      "UnparsedAddress": "9 OAK ST, 98991"
+     },
+     "place": {
+      "name": "LANTERN PORT",
+      "state": "WA",
+      "county": "RIVERBEND",
+      "kind": "municipality",
+      "source": "zip"
+     },
+     "provenance": {
+      "library_version": "0.7.2",
+      "custom_layer": {
+       "name": "riverbend-demo",
+       "version": "1",
+       "fingerprint": "ae19ce146a5fcf10"
+      }
+     }
+    },
+    "tag": {
+     "input": "9 Oak St 98991 Riverbend Territory",
+     "tag": {
+      "AddressNumber": "9",
+      "StreetName": "Oak",
+      "StreetNamePostType": "St",
+      "ZipCode": "98991"
+     },
+     "address_type": "street",
+     "usaddress_type": "Street Address",
+     "repeated_labels": []
+    }
+   },
+   {
+    "input": "123 N Main St Apt 4, Springfield IL 62704",
+    "record": {
+     "input": "123 N Main St Apt 4, Springfield IL 62704",
+     "components": {
+      "street_number": "123",
+      "street_dir_prefix": "N",
+      "street_name": "MAIN",
+      "street_suffix": "ST",
+      "unit_type": "APT",
+      "unit_number": "4",
+      "city": "SPRINGFIELD",
+      "state": "IL",
+      "zip5": "62704"
+     },
+     "warnings": [],
+     "unparsed": null,
+     "key": "k6:S|123|N|MAIN|ST||IL|62704",
+     "key_unit": "k6:S|123|N|MAIN|ST||IL|62704|4|",
+     "slug": "123-n-main-st-apt-4-springfield-il-62704",
+     "usps": {
+      "line1": "123 N MAIN ST APT 4",
+      "line2": null,
+      "last_line": "SPRINGFIELD IL 62704"
+     },
+     "reso": {
+      "StreetNumber": "123",
+      "StreetNumberNumeric": "123",
+      "StreetDirPrefix": "N",
+      "StreetName": "MAIN",
+      "StreetSuffix": "ST",
+      "UnitNumber": "APT 4",
+      "City": "SPRINGFIELD",
+      "StateOrProvince": "IL",
+      "PostalCode": "62704",
+      "UnparsedAddress": "123 N MAIN ST APT 4, SPRINGFIELD, IL 62704"
+     },
+     "place": {
+      "name": "SPRINGFIELD",
+      "state": "IL",
+      "county": "SANGAMON",
+      "kind": "municipality",
+      "source": "name"
+     },
+     "provenance": {
+      "library_version": "0.7.2",
+      "custom_layer": {
+       "name": "riverbend-demo",
+       "version": "1",
+       "fingerprint": "ae19ce146a5fcf10"
+      }
+     }
+    },
+    "tag": {
+     "input": "123 N Main St Apt 4, Springfield IL 62704",
+     "tag": {
+      "AddressNumber": "123",
+      "StreetNamePreDirectional": "N",
+      "StreetName": "Main",
+      "StreetNamePostType": "St",
+      "OccupancyType": "Apt",
+      "OccupancyIdentifier": "4",
+      "PlaceName": "Springfield",
+      "StateName": "IL",
+      "ZipCode": "62704"
+     },
+     "address_type": "street",
+     "usaddress_type": "Street Address",
+     "repeated_labels": []
+    }
+   }
+  ],
+  "with_default_state": {
+   "default_state": "WA",
+   "input": "7 Cedar Trayl, Fern Hollow",
+   "record": {
+    "input": "7 Cedar Trayl, Fern Hollow",
+    "components": {
+     "street_number": "7",
+     "street_name": "CEDAR",
+     "street_suffix": "TRL",
+     "city": "FERN HOLLOW"
+    },
+    "warnings": [
+     "non_standard_abbreviation",
+     "missing_state",
+     "missing_zip",
+     "default_state_applied"
+    ],
+    "unparsed": null,
+    "key": "k6n:S|7||CEDAR|TRL|||",
+    "key_unit": "k6n:S|7||CEDAR|TRL|||||",
+    "slug": "7-cedar-trl-fern-hollow",
+    "usps": {
+     "line1": "7 CEDAR TRL",
+     "line2": null,
+     "last_line": "FERN HOLLOW"
+    },
+    "reso": {
+     "StreetNumber": "7",
+     "StreetNumberNumeric": "7",
+     "StreetName": "CEDAR",
+     "StreetSuffix": "TRL",
+     "City": "FERN HOLLOW",
+     "UnparsedAddress": "7 CEDAR TRL, FERN HOLLOW"
+    },
+    "place": {
+     "name": "FERN HOLLOW",
+     "state": "WA",
+     "county": "RIVERBEND",
+     "kind": "place",
+     "source": "name"
+    },
+    "provenance": {
+     "library_version": "0.7.2",
+     "custom_layer": {
+      "name": "riverbend-demo",
+      "version": "1",
+      "fingerprint": "ae19ce146a5fcf10"
+     }
+    }
+   }
+  }
+ }
 }

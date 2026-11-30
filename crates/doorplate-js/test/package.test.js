@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { ParseError, init } from "../src/index.js";
+import { LayerError, ParseError, init } from "../src/index.js";
 
 const fixtures = JSON.parse(readFileSync(new URL("./fixtures.json", import.meta.url), "utf8"));
 const dp = await init();
@@ -163,4 +163,61 @@ test("parser() refuses a bad defaultState at once", () => {
   for (const bad of ["ZZ", "Atlantis", 5]) {
     assert.throws(() => dp.parser({ defaultState: bad }), RangeError);
   }
+});
+
+test("loadLayer + parser({ customLayer }) match `doorplate parse --custom-layer` and `layer check`", () => {
+  const { files, check, rows, with_default_state: ws } = fixtures.custom_layer;
+  const layer = dp.loadLayer(files);
+  const { counts, ...info } = layer;
+  assert.deepEqual({ ...info, counts: { ...counts } }, check);
+  assert.ok(Object.isFrozen(layer));
+  const p = dp.parser({ customLayer: layer });
+  assert.equal(p.customLayer, layer);
+  for (const { input, record, tag } of rows) {
+    const { spans, ...rest } = p.parse(input);
+    assert.deepEqual(rest, record, input);
+    assert.deepEqual(p.tag(input), [tag.tag, tag.usaddress_type]);
+    const batch = p.parseBatch([input]);
+    assert.equal(batch.rows[0][batch.columns.indexOf("key")], record.key);
+    assert.equal(dp.parse(input).provenance.custom_layer, null, "the default parser has no layer");
+  }
+  const both = dp.parser({ defaultState: ws.default_state, customLayer: layer });
+  const { spans, ...rest } = both.parse(ws.input);
+  assert.deepEqual(rest, ws.record);
+  both.free();
+  p.free();
+  // The same content again: an equal layer, usable the same way.
+  const again = dp.loadLayer(files);
+  assert.equal(again.fingerprint, layer.fingerprint);
+  const q = dp.parser({ customLayer: again });
+  assert.equal(q.parse(rows[0].input).key, rows[0].record.key);
+  q.free();
+});
+
+test("loadLayer throws LayerError listing every problem; bad arguments are TypeErrors", () => {
+  const bad = {
+    layer: 'name = "county"\nversion = "7"\n',
+    aliases: '[[suffix]]\nabbr = "TRL"\nspellings = ["ST"]\nevidence = "x"\n[[unit]]\nabbr = "NOPE"\nspellings = ["AA"]\nevidence = "x"\n',
+  };
+  assert.throws(
+    () => dp.loadLayer(bad),
+    (e) =>
+      e instanceof LayerError &&
+      e.name === "LayerError" &&
+      e.message.startsWith("doorplate: the custom layer has 2 problems") &&
+      e.problems.length === 2 &&
+      e.message.includes("NOPE"),
+  );
+  assert.throws(() => dp.loadLayer({ layer: "not toml [" }), LayerError);
+  for (const arg of [undefined, null, "text", {}, { layer: 5 }, { layer: "x", zips: 5 }]) {
+    assert.throws(() => dp.loadLayer(arg), TypeError);
+  }
+  assert.throws(() => dp.parser({ customLayer: { name: "forged" } }), TypeError);
+});
+
+test("a layer from one instance is refused by another", async () => {
+  const other = await init();
+  const layer = other.loadLayer(fixtures.custom_layer.files);
+  assert.throws(() => dp.parser({ customLayer: layer }), TypeError);
+  assert.equal(other.parser({ customLayer: layer }).parse(fixtures.custom_layer.rows[0].input).key, fixtures.custom_layer.rows[0].record.key);
 });

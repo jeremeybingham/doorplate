@@ -22,16 +22,18 @@ dp.tag("PO Box 12, Reno NV 89501");      // [components, "PO Box"], like usaddre
 dp.parseTokens("1 Main St");              // [["1", "AddressNumber"], ...], like usaddress.parse
 const fl = dp.parser({ defaultState: "FL" }); // a lookup hint for inputs with no state; fl.free() when done
 dp.anonymize("55 Bayview Dr", { seed: 7 }); // obfuscated text for a bug report, same as `doorplate anonymize --seed 7`
+const layer = dp.loadLayer({ layer: layerToml, aliases: aliasesToml }); // your own spellings and places
+dp.parser({ customLayer: layer }).parse("7 Cedar Trayl, Fern Hollow WA");
 ```
 
 `init()` takes an optional source (bytes, a `WebAssembly.Module`, a URL or a `Response`) for runtimes that cannot
 read a sibling file, such as Cloudflare Workers. Node 18 or newer; ES modules only. Bundlers (Vite, webpack 5,
 Next) pick up `doorplate.wasm` through `new URL(..., import.meta.url)`.
 
-**Size and speed:** the package is 2.0 MB packed (5.6 MB unpacked, 1.5 MB with brotli), mostly place and street
+**Size and speed:** the package is 2.1 MB packed (5.9 MB unpacked, 1.6 MB with brotli), mostly place and street
 tables. In Node, init takes about 22 ms, one `parse` about 53 µs, and `parseBatch` about 23 µs a row.
 
-Guide: [JavaScript](https://doorplate.readthedocs.io/en/latest/javascript/). The records, the key and the
+Guide: [JavaScript](https://doorplate.readthedocs.io/en/latest/javascript/); custom layers: [Custom layers](https://doorplate.readthedocs.io/en/latest/custom-layers/). The records, the key and the
 warning codes are the same as the command line and Python.
 
 ## Disclaimer
