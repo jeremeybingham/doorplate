@@ -7,6 +7,10 @@ change to what an input produces needs a new key version.
 
 ## [Unreleased]
 
+## [0.7.3] - 2026-11-30
+
+No parse output and no match key changed: `k6` keys are the same as in 0.7.2, 0.7.1 and 0.7.0. This release completes the JavaScript package (anonymizing, the Python-parity helpers, custom layers, a CommonJS build) and makes parsing about 1.9% faster.
+
 ### Added
 
 - **A CommonJS build and edge-runtime recipes for the JavaScript package (#886).** `require("doorplate")` now works on Node 18 and newer: the package's `require` export condition loads `src/index.cjs` (types `src/index.d.cts`), which `build-cjs.mjs` writes from the ES module at `npm test`, `npm run types` and `npm pack` (no new dependency; not committed). `init()` stays async. New tests load the package by `require`, compare its exports with the ES module's and check its records against the native ones on the CI matrix (Node 18, 20, 22). `docs/javascript.md` adds recipes for Cloudflare Workers, Deno and Vercel Edge (not run in those runtimes) and drops "Not in this package yet". No Rust change.

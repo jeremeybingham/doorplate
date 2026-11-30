@@ -290,7 +290,7 @@ export async function init(source) {
   }
 
   return {
-    /** The parser's version, e.g. "0.7.2". */
+    /** The parser's version, e.g. "0.7.3". */
     version: call("parse", "1 A St, Reno NV 89501").provenance.library_version,
     ...methods(() => 0),
     parser,
