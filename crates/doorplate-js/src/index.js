@@ -14,6 +14,14 @@ const BATCH_CHUNK = 10000;
 
 const U64_MAX = (1n << 64n) - 1n;
 
+/** Thrown by `tag`, `parseTokens` and `addressType` for input with no address text (Python's `doorplate.ParseError`). */
+export class ParseError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "ParseError";
+  }
+}
+
 // A seed as the decimal text of a whole number from 0 to 2^64 - 1 (the Rust `u64`), so a seed from Python or the
 // command line gives the same output here. Numbers must be safe integers; larger seeds go as a bigint or a string.
 function seedText(seed) {
@@ -66,11 +74,19 @@ export async function init(source) {
     return crypto.getRandomValues(new BigUint64Array(1))[0].toString();
   }
   let wasm = (await WebAssembly.instantiate(module, {})).exports;
+  // `generation` counts instances (a trap replaces the instance, and its parsers with it); `selected` is the
+  // parser handle the instance uses for every call (0, the default parser, at start).
+  let generation = 0;
+  let selected = 0;
 
   // One call: copy the input in, run, copy the result out. Memory is read fresh after the call because the
   // buffer is replaced when the memory grows; the result buffer is reused by the next call, so it is
   // decoded before returning.
-  function call(fn, text) {
+  function call(fn, text, handle = 0) {
+    if (handle !== selected) {
+      if (!wasm.parser_select(handle)) throw new Error("doorplate: this parser is no longer loaded");
+      selected = handle;
+    }
     const bytes = encoder.encode(text);
     const ptr = wasm.alloc(bytes.length);
     let out;
@@ -81,7 +97,11 @@ export async function init(source) {
     } catch (e) {
       if (e instanceof WebAssembly.RuntimeError) {
         // A trap leaves the instance unusable: start a fresh one and report.
-        WebAssembly.instantiate(module, {}).then((r) => (wasm = r.exports));
+        WebAssembly.instantiate(module, {}).then((r) => {
+          wasm = r.exports;
+          generation += 1;
+          selected = 0;
+        });
         throw new Error("doorplate: the parser failed on this input (WebAssembly trap)", { cause: e });
       }
       throw e;
@@ -118,27 +138,93 @@ export async function init(source) {
     };
   }
 
+  // The usaddress-style views: `doorplate parse --tag` and `--usaddress` records. Unlike `parse`, they throw for
+  // input with no address text, as the Python functions do.
+  function view(fn, text, handle) {
+    const r = call(fn, String(text), handle);
+    if (r.error) throw new ParseError(`doorplate: ${r.error}`);
+    return r;
+  }
+
+  // The parse methods, for the default parser (`handle()` is 0) or one made by `parser()`.
+  function methods(handle) {
+    return {
+      /** Parse one address line. The record has `error` (and no `components`) when the input is empty. */
+      parse: (address) => call("parse", String(address), handle()),
+      /** Parse separate fields: `{ line1, line2, city, state, zip }`, any of them missing or null. */
+      parseFields: (fields) => call("parse_fields", JSON.stringify(fields), handle()),
+      /**
+       * Parse many one-line addresses (`mode: "line"`, strings) or field rows (`mode: "fields"`, arrays
+       * `[line1, line2, city, state, zip]`). Returns `{ columns, rows }`: the columns of `doorplate parse-file`,
+       * one array of strings per row, `null` for a row with no address text.
+       */
+      parseBatch(rows, mode = "line") {
+        const out = [];
+        for (let i = 0; i < rows.length || i === 0; i += BATCH_CHUNK) {
+          const r = call("parse_batch", JSON.stringify({ mode, rows: rows.slice(i, i + BATCH_CHUNK) }), handle());
+          if (r.error) throw new Error(`doorplate: ${r.error}`);
+          for (const row of r.rows) out.push(row);
+        }
+        return { columns, rows: out };
+      },
+      /** The kind of address: `street`, `po_box`, `rural_route`, `military`, `general_delivery`, `dual` or `unknown`. */
+      addressType: (text) => view("tag", text, handle()).address_type,
+      /** The counterpart of `usaddress.tag()`: `[components, type]`, components keyed by usaddress label. */
+      tag(text) {
+        const r = view("tag", text, handle());
+        return [r.tag, r.usaddress_type];
+      },
+      /** The counterpart of `usaddress.parse()`: `[token, label]` pairs, `label` null for a token the parse left out. */
+      parseTokens: (text) => view("parse_tokens", text, handle()).tags.map(([token, label]) => [token, label]),
+    };
+  }
+
+  /**
+   * A parser with settings: `{ defaultState }`, a USPS code or a state name used as a lookup hint when the input names
+   * no state (it never fills `state`). It has the same parse methods as the default one. Throws a `RangeError` for
+   * anything that is not a US state, DC or territory. Call `free()` when done with it.
+   */
+  function parser(options = {}) {
+    const opts = {};
+    if (options.defaultState !== undefined && options.defaultState !== null) {
+      opts.default_state = String(options.defaultState);
+    }
+    const text = JSON.stringify(opts);
+    let handle = 0;
+    let made = -1; // the instance generation the handle belongs to
+    let freed = false;
+    function current() {
+      if (freed) throw new Error("doorplate: this parser was freed");
+      if (made !== generation) {
+        const r = call("parser_new", text);
+        if (r.error) throw new RangeError(`doorplate: ${r.error}`);
+        handle = r.handle;
+        made = generation;
+      }
+      return handle;
+    }
+    current();
+    return {
+      ...methods(current),
+      /** The `defaultState` option as given, or null. */
+      defaultState: opts.default_state ?? null,
+      /** Release the parser inside the WebAssembly instance. Using it afterwards throws; a second `free()` does nothing. */
+      free() {
+        if (freed) return;
+        freed = true;
+        if (made === generation) {
+          wasm.parser_free(handle);
+          if (selected === handle) selected = 0;
+        }
+      },
+    };
+  }
+
   return {
     /** The parser's version, e.g. "0.7.2". */
     version: call("parse", "1 A St, Reno NV 89501").provenance.library_version,
-    /** Parse one address line. The record has `error` (and no `components`) when the input is empty. */
-    parse: (address) => call("parse", String(address)),
-    /** Parse separate fields: `{ line1, line2, city, state, zip }`, any of them missing or null. */
-    parseFields: (fields) => call("parse_fields", JSON.stringify(fields)),
-    /**
-     * Parse many one-line addresses (`mode: "line"`, strings) or field rows (`mode: "fields"`, arrays
-     * `[line1, line2, city, state, zip]`). Returns `{ columns, rows }`: the columns of `doorplate parse-file`,
-     * one array of strings per row, `null` for a row with no address text.
-     */
-    parseBatch(rows, mode = "line") {
-      const out = [];
-      for (let i = 0; i < rows.length || i === 0; i += BATCH_CHUNK) {
-        const r = call("parse_batch", JSON.stringify({ mode, rows: rows.slice(i, i + BATCH_CHUNK) }));
-        if (r.error) throw new Error(`doorplate: ${r.error}`);
-        for (const row of r.rows) out.push(row);
-      }
-      return { columns, rows: out };
-    },
+    ...methods(() => 0),
+    parser,
     /**
      * Obfuscate address-like text, keeping its shape (`Anonymizer` in Rust and Python): digits and unknown words
      * change; suffixes, directionals, unit words, states, the city and the first three ZIP digits stay. With

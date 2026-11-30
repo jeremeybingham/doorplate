@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { init } from "../src/index.js";
+import { ParseError, init } from "../src/index.js";
 
 const fixtures = JSON.parse(readFileSync(new URL("./fixtures.json", import.meta.url), "utf8"));
 const dp = await init();
@@ -104,5 +104,63 @@ test("anonymize: a random seed when none is given; bad seeds throw", () => {
   assert.equal(typeof dp.anonymize("55 Bayview Dr"), "string");
   for (const seed of [-1, 1.5, 2 ** 53, "12a", "", 1n << 64n, -1n, {}]) {
     assert.throws(() => dp.anonymizer({ seed }), RangeError, String(seed));
+  }
+});
+
+test("tag, parseTokens and addressType match `doorplate parse --tag` and `--usaddress`", () => {
+  for (const { input, tag, tokens } of fixtures.views) {
+    const what = JSON.stringify(input.slice(0, 40));
+    assert.deepEqual(dp.tag(input), [tag.tag, tag.usaddress_type], `tag for ${what}`);
+    assert.deepEqual(dp.parseTokens(input), tokens.tags.map(([t, label]) => [t, label]), `tokens for ${what}`);
+    assert.equal(dp.addressType(input), tag.address_type, `type for ${what}`);
+  }
+});
+
+test("tag, parseTokens and addressType throw ParseError on input with no address text", () => {
+  for (const text of fixtures.errors) {
+    for (const fn of [dp.tag, dp.parseTokens, dp.addressType]) {
+      assert.throws(() => fn(text), (e) => e instanceof ParseError && e.name === "ParseError");
+    }
+  }
+});
+
+test("parser({ defaultState }) matches `doorplate parse --default-state`", () => {
+  for (const { default_state, rows } of fixtures.default_state) {
+    const p = dp.parser({ defaultState: default_state });
+    for (const { input, record, tag } of rows) {
+      const { spans, ...rest } = p.parse(input);
+      assert.deepEqual(rest, record, `${default_state}: ${input}`);
+      assert.deepEqual(p.tag(input), [tag.tag, tag.usaddress_type]);
+      assert.equal(p.addressType(input), tag.address_type);
+      const batch = p.parseBatch([input]);
+      assert.equal(batch.rows[0][batch.columns.indexOf("key")], record.key);
+    }
+    p.free();
+  }
+});
+
+test("parsers are independent of the default one and of each other; free() is final", () => {
+  const text = "12 Oak Cr, Tampa";
+  const base = dp.parse(text);
+  const fl = dp.parser({ defaultState: "FL" });
+  const tx = dp.parser({ defaultState: "TX" });
+  assert.equal(fl.defaultState, "FL");
+  assert.equal(dp.parser().defaultState, null);
+  assert.notDeepEqual(fl.parse(text), base);
+  assert.deepEqual(dp.parse(text), base, "default parser unaffected after a parser call");
+  const flKey = fl.parse(text).key;
+  tx.parse(text);
+  assert.equal(fl.parse(text).key, flKey);
+  fl.free();
+  fl.free();
+  assert.throws(() => fl.parse(text), /freed/);
+  assert.deepEqual(dp.parse(text), base);
+  assert.equal(typeof tx.parse(text).key, "string");
+  tx.free();
+});
+
+test("parser() refuses a bad defaultState at once", () => {
+  for (const bad of ["ZZ", "Atlantis", 5]) {
+    assert.throws(() => dp.parser({ defaultState: bad }), RangeError);
   }
 });

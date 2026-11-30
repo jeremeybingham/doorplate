@@ -533,6 +533,1245 @@
  "errors": [
   ""
  ],
+ "views": [
+  {
+   "input": "123 N Main St Apt 4, Springfield IL 62704",
+   "tag": {
+    "input": "123 N Main St Apt 4, Springfield IL 62704",
+    "tag": {
+     "AddressNumber": "123",
+     "StreetNamePreDirectional": "N",
+     "StreetName": "Main",
+     "StreetNamePostType": "St",
+     "OccupancyType": "Apt",
+     "OccupancyIdentifier": "4",
+     "PlaceName": "Springfield",
+     "StateName": "IL",
+     "ZipCode": "62704"
+    },
+    "address_type": "street",
+    "usaddress_type": "Street Address",
+    "repeated_labels": []
+   },
+   "tokens": {
+    "input": "123 N Main St Apt 4, Springfield IL 62704",
+    "tags": [
+     [
+      "123",
+      "AddressNumber",
+      0,
+      3
+     ],
+     [
+      "N",
+      "StreetNamePreDirectional",
+      4,
+      5
+     ],
+     [
+      "Main",
+      "StreetName",
+      6,
+      10
+     ],
+     [
+      "St",
+      "StreetNamePostType",
+      11,
+      13
+     ],
+     [
+      "Apt",
+      "OccupancyType",
+      14,
+      17
+     ],
+     [
+      "4,",
+      "OccupancyIdentifier",
+      18,
+      20
+     ],
+     [
+      "Springfield",
+      "PlaceName",
+      21,
+      32
+     ],
+     [
+      "IL",
+      "StateName",
+      33,
+      35
+     ],
+     [
+      "62704",
+      "ZipCode",
+      36,
+      41
+     ]
+    ]
+   }
+  },
+  {
+   "input": "1600 Elm Avenue NW, Washington DC 20500-0001",
+   "tag": {
+    "input": "1600 Elm Avenue NW, Washington DC 20500-0001",
+    "tag": {
+     "AddressNumber": "1600",
+     "StreetName": "Elm",
+     "StreetNamePostType": "Avenue",
+     "StreetNamePostDirectional": "NW",
+     "PlaceName": "Washington",
+     "StateName": "DC",
+     "ZipCode": "20500-0001"
+    },
+    "address_type": "street",
+    "usaddress_type": "Street Address",
+    "repeated_labels": []
+   },
+   "tokens": {
+    "input": "1600 Elm Avenue NW, Washington DC 20500-0001",
+    "tags": [
+     [
+      "1600",
+      "AddressNumber",
+      0,
+      4
+     ],
+     [
+      "Elm",
+      "StreetName",
+      5,
+      8
+     ],
+     [
+      "Avenue",
+      "StreetNamePostType",
+      9,
+      15
+     ],
+     [
+      "NW,",
+      "StreetNamePostDirectional",
+      16,
+      19
+     ],
+     [
+      "Washington",
+      "PlaceName",
+      20,
+      30
+     ],
+     [
+      "DC",
+      "StateName",
+      31,
+      33
+     ],
+     [
+      "20500-0001",
+      "ZipCode",
+      34,
+      44
+     ]
+    ]
+   }
+  },
+  {
+   "input": "PO Box 12, Reno NV 89501",
+   "tag": {
+    "input": "PO Box 12, Reno NV 89501",
+    "tag": {
+     "USPSBoxType": "PO Box",
+     "USPSBoxID": "12",
+     "PlaceName": "Reno",
+     "StateName": "NV",
+     "ZipCode": "89501"
+    },
+    "address_type": "po_box",
+    "usaddress_type": "PO Box",
+    "repeated_labels": []
+   },
+   "tokens": {
+    "input": "PO Box 12, Reno NV 89501",
+    "tags": [
+     [
+      "PO",
+      "USPSBoxType",
+      0,
+      2
+     ],
+     [
+      "Box",
+      "USPSBoxType",
+      3,
+      6
+     ],
+     [
+      "12,",
+      "USPSBoxID",
+      7,
+      10
+     ],
+     [
+      "Reno",
+      "PlaceName",
+      11,
+      15
+     ],
+     [
+      "NV",
+      "StateName",
+      16,
+      18
+     ],
+     [
+      "89501",
+      "ZipCode",
+      19,
+      24
+     ]
+    ]
+   }
+  },
+  {
+   "input": "PSC 123 Box 45, APO AE 09001",
+   "tag": {
+    "input": "PSC 123 Box 45, APO AE 09001",
+    "tag": {
+     "USPSBoxGroupType": "PSC",
+     "USPSBoxGroupID": "123",
+     "USPSBoxType": "Box",
+     "USPSBoxID": "45",
+     "PlaceName": "APO",
+     "StateName": "AE",
+     "ZipCode": "09001"
+    },
+    "address_type": "military",
+    "usaddress_type": "PO Box",
+    "repeated_labels": []
+   },
+   "tokens": {
+    "input": "PSC 123 Box 45, APO AE 09001",
+    "tags": [
+     [
+      "PSC",
+      "USPSBoxGroupType",
+      0,
+      3
+     ],
+     [
+      "123",
+      "USPSBoxGroupID",
+      4,
+      7
+     ],
+     [
+      "Box",
+      "USPSBoxType",
+      8,
+      11
+     ],
+     [
+      "45,",
+      "USPSBoxID",
+      12,
+      15
+     ],
+     [
+      "APO",
+      "PlaceName",
+      16,
+      19
+     ],
+     [
+      "AE",
+      "StateName",
+      20,
+      22
+     ],
+     [
+      "09001",
+      "ZipCode",
+      23,
+      28
+     ]
+    ]
+   }
+  },
+  {
+   "input": "Calle 5 Urb Las Flores, San Juan PR 00901",
+   "tag": {
+    "input": "Calle 5 Urb Las Flores, San Juan PR 00901",
+    "tag": {
+     "StreetName": "Calle 5",
+     "LandmarkName": "Las Flores",
+     "PlaceName": "San Juan",
+     "StateName": "PR",
+     "ZipCode": "00901"
+    },
+    "address_type": "street",
+    "usaddress_type": "Ambiguous",
+    "repeated_labels": []
+   },
+   "tokens": {
+    "input": "Calle 5 Urb Las Flores, San Juan PR 00901",
+    "tags": [
+     [
+      "Calle",
+      "StreetName",
+      0,
+      5
+     ],
+     [
+      "5",
+      "StreetName",
+      6,
+      7
+     ],
+     [
+      "Urb",
+      null,
+      8,
+      11
+     ],
+     [
+      "Las",
+      "LandmarkName",
+      12,
+      15
+     ],
+     [
+      "Flores,",
+      "LandmarkName",
+      16,
+      23
+     ],
+     [
+      "San",
+      "PlaceName",
+      24,
+      27
+     ],
+     [
+      "Juan",
+      "PlaceName",
+      28,
+      32
+     ],
+     [
+      "PR",
+      "StateName",
+      33,
+      35
+     ],
+     [
+      "00901",
+      "ZipCode",
+      36,
+      41
+     ]
+    ]
+   }
+  },
+  {
+   "input": "12 Café Ünïcode St, Miami FL 33101",
+   "tag": {
+    "input": "12 Café Ünïcode St, Miami FL 33101",
+    "tag": {
+     "AddressNumber": "12",
+     "StreetName": "Café Ünïcode",
+     "StreetNamePostType": "St",
+     "PlaceName": "Miami",
+     "StateName": "FL",
+     "ZipCode": "33101"
+    },
+    "address_type": "street",
+    "usaddress_type": "Street Address",
+    "repeated_labels": []
+   },
+   "tokens": {
+    "input": "12 Café Ünïcode St, Miami FL 33101",
+    "tags": [
+     [
+      "12",
+      "AddressNumber",
+      0,
+      2
+     ],
+     [
+      "Café",
+      "StreetName",
+      3,
+      8
+     ],
+     [
+      "Ünïcode",
+      "StreetName",
+      9,
+      18
+     ],
+     [
+      "St,",
+      "StreetNamePostType",
+      19,
+      22
+     ],
+     [
+      "Miami",
+      "PlaceName",
+      23,
+      28
+     ],
+     [
+      "FL",
+      "StateName",
+      29,
+      31
+     ],
+     [
+      "33101",
+      "ZipCode",
+      32,
+      37
+     ]
+    ]
+   }
+  },
+  {
+   "input": "77 Emoji Rd 😀, Austin TX 78701",
+   "tag": {
+    "input": "77 Emoji Rd 😀, Austin TX 78701",
+    "tag": {
+     "AddressNumber": "77",
+     "StreetName": "Emoji Rd",
+     "PlaceName": "Austin",
+     "StateName": "TX",
+     "ZipCode": "78701"
+    },
+    "address_type": "street",
+    "usaddress_type": "Street Address",
+    "repeated_labels": []
+   },
+   "tokens": {
+    "input": "77 Emoji Rd 😀, Austin TX 78701",
+    "tags": [
+     [
+      "77",
+      "AddressNumber",
+      0,
+      2
+     ],
+     [
+      "Emoji",
+      "StreetName",
+      3,
+      8
+     ],
+     [
+      "Rd",
+      "StreetName",
+      9,
+      11
+     ],
+     [
+      "Austin",
+      "PlaceName",
+      18,
+      24
+     ],
+     [
+      "TX",
+      "StateName",
+      25,
+      27
+     ],
+     [
+      "78701",
+      "ZipCode",
+      28,
+      33
+     ]
+    ]
+   }
+  },
+  {
+   "input": "RR 2 Box 45, Cody WY 82414",
+   "tag": {
+    "input": "RR 2 Box 45, Cody WY 82414",
+    "tag": {
+     "USPSBoxGroupType": "RR",
+     "USPSBoxGroupID": "2",
+     "USPSBoxType": "Box",
+     "USPSBoxID": "45",
+     "PlaceName": "Cody",
+     "StateName": "WY",
+     "ZipCode": "82414"
+    },
+    "address_type": "rural_route",
+    "usaddress_type": "PO Box",
+    "repeated_labels": []
+   },
+   "tokens": {
+    "input": "RR 2 Box 45, Cody WY 82414",
+    "tags": [
+     [
+      "RR",
+      "USPSBoxGroupType",
+      0,
+      2
+     ],
+     [
+      "2",
+      "USPSBoxGroupID",
+      3,
+      4
+     ],
+     [
+      "Box",
+      "USPSBoxType",
+      5,
+      8
+     ],
+     [
+      "45,",
+      "USPSBoxID",
+      9,
+      12
+     ],
+     [
+      "Cody",
+      "PlaceName",
+      13,
+      17
+     ],
+     [
+      "WY",
+      "StateName",
+      18,
+      20
+     ],
+     [
+      "82414",
+      "ZipCode",
+      21,
+      26
+     ]
+    ]
+   }
+  },
+  {
+   "input": "500 S Glued Hwy 9 Suite 300 Tampa FL 33602",
+   "tag": {
+    "input": "500 S Glued Hwy 9 Suite 300 Tampa FL 33602",
+    "tag": {
+     "AddressNumber": "500",
+     "StreetNamePreDirectional": "S",
+     "StreetName": "Glued Hwy 9",
+     "OccupancyType": "Suite",
+     "OccupancyIdentifier": "300",
+     "PlaceName": "Tampa",
+     "StateName": "FL",
+     "ZipCode": "33602"
+    },
+    "address_type": "street",
+    "usaddress_type": "Street Address",
+    "repeated_labels": []
+   },
+   "tokens": {
+    "input": "500 S Glued Hwy 9 Suite 300 Tampa FL 33602",
+    "tags": [
+     [
+      "500",
+      "AddressNumber",
+      0,
+      3
+     ],
+     [
+      "S",
+      "StreetNamePreDirectional",
+      4,
+      5
+     ],
+     [
+      "Glued",
+      "StreetName",
+      6,
+      11
+     ],
+     [
+      "Hwy",
+      "StreetName",
+      12,
+      15
+     ],
+     [
+      "9",
+      "StreetName",
+      16,
+      17
+     ],
+     [
+      "Suite",
+      "OccupancyType",
+      18,
+      23
+     ],
+     [
+      "300",
+      "OccupancyIdentifier",
+      24,
+      27
+     ],
+     [
+      "Tampa",
+      "PlaceName",
+      28,
+      33
+     ],
+     [
+      "FL",
+      "StateName",
+      34,
+      36
+     ],
+     [
+      "33602",
+      "ZipCode",
+      37,
+      42
+     ]
+    ]
+   }
+  },
+  {
+   "input": "9 West 5th Street Unit B, New York NY 10001",
+   "tag": {
+    "input": "9 West 5th Street Unit B, New York NY 10001",
+    "tag": {
+     "AddressNumber": "9",
+     "StreetNamePreDirectional": "West",
+     "StreetName": "5th",
+     "StreetNamePostType": "Street",
+     "OccupancyType": "Unit",
+     "OccupancyIdentifier": "B",
+     "PlaceName": "New York",
+     "StateName": "NY",
+     "ZipCode": "10001"
+    },
+    "address_type": "street",
+    "usaddress_type": "Street Address",
+    "repeated_labels": []
+   },
+   "tokens": {
+    "input": "9 West 5th Street Unit B, New York NY 10001",
+    "tags": [
+     [
+      "9",
+      "AddressNumber",
+      0,
+      1
+     ],
+     [
+      "West",
+      "StreetNamePreDirectional",
+      2,
+      6
+     ],
+     [
+      "5th",
+      "StreetName",
+      7,
+      10
+     ],
+     [
+      "Street",
+      "StreetNamePostType",
+      11,
+      17
+     ],
+     [
+      "Unit",
+      "OccupancyType",
+      18,
+      22
+     ],
+     [
+      "B,",
+      "OccupancyIdentifier",
+      23,
+      25
+     ],
+     [
+      "New",
+      "PlaceName",
+      26,
+      29
+     ],
+     [
+      "York",
+      "PlaceName",
+      30,
+      34
+     ],
+     [
+      "NY",
+      "StateName",
+      35,
+      37
+     ],
+     [
+      "10001",
+      "ZipCode",
+      38,
+      43
+     ]
+    ]
+   }
+  },
+  {
+   "input": "General Delivery, Nome AK 99762",
+   "tag": {
+    "input": "General Delivery, Nome AK 99762",
+    "tag": {
+     "USPSBoxType": "General Delivery",
+     "PlaceName": "Nome",
+     "StateName": "AK",
+     "ZipCode": "99762"
+    },
+    "address_type": "general_delivery",
+    "usaddress_type": "Ambiguous",
+    "repeated_labels": []
+   },
+   "tokens": {
+    "input": "General Delivery, Nome AK 99762",
+    "tags": [
+     [
+      "General",
+      "USPSBoxType",
+      0,
+      7
+     ],
+     [
+      "Delivery,",
+      "USPSBoxType",
+      8,
+      17
+     ],
+     [
+      "Nome",
+      "PlaceName",
+      18,
+      22
+     ],
+     [
+      "AK",
+      "StateName",
+      23,
+      25
+     ],
+     [
+      "99762",
+      "ZipCode",
+      26,
+      31
+     ]
+    ]
+   }
+  },
+  {
+   "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx St, Boise ID 83702",
+   "tag": {
+    "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx St, Boise ID 83702",
+    "tag": {
+     "StreetName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "StreetNamePostType": "St",
+     "PlaceName": "Boise",
+     "StateName": "ID",
+     "ZipCode": "83702"
+    },
+    "address_type": "street",
+    "usaddress_type": "Ambiguous",
+    "repeated_labels": []
+   },
+   "tokens": {
+    "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx St, Boise ID 83702",
+    "tags": [
+     [
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "StreetName",
+      0,
+      3000
+     ],
+     [
+      "St,",
+      "StreetNamePostType",
+      3001,
+      3004
+     ],
+     [
+      "Boise",
+      "PlaceName",
+      3005,
+      3010
+     ],
+     [
+      "ID",
+      "StateName",
+      3011,
+      3013
+     ],
+     [
+      "83702",
+      "ZipCode",
+      3014,
+      3019
+     ]
+    ]
+   }
+  }
+ ],
+ "default_state": [
+  {
+   "default_state": "FL",
+   "rows": [
+    {
+     "input": "12 Oak Cr, Tampa",
+     "record": {
+      "input": "12 Oak Cr, Tampa",
+      "components": {
+       "street_number": "12",
+       "street_name": "OAK",
+       "street_suffix": "CIR",
+       "city": "TAMPA"
+      },
+      "warnings": [
+       "non_standard_abbreviation",
+       "missing_state",
+       "missing_zip",
+       "default_state_applied"
+      ],
+      "unparsed": null,
+      "key": "k6n:S|12||OAK|CIR|||",
+      "key_unit": "k6n:S|12||OAK|CIR|||||",
+      "slug": "12-oak-cir-tampa",
+      "usps": {
+       "line1": "12 OAK CIR",
+       "line2": null,
+       "last_line": "TAMPA"
+      },
+      "reso": {
+       "StreetNumber": "12",
+       "StreetNumberNumeric": "12",
+       "StreetName": "OAK",
+       "StreetSuffix": "CIR",
+       "City": "TAMPA",
+       "UnparsedAddress": "12 OAK CIR, TAMPA"
+      },
+      "place": {
+       "name": "TAMPA",
+       "state": "FL",
+       "county": "HILLSBOROUGH",
+       "kind": "municipality",
+       "source": "name"
+      },
+      "provenance": {
+       "library_version": "0.7.2",
+       "custom_layer": null
+      }
+     },
+     "tag": {
+      "input": "12 Oak Cr, Tampa",
+      "tag": {
+       "AddressNumber": "12",
+       "StreetName": "Oak",
+       "StreetNamePostType": "Cr",
+       "PlaceName": "Tampa"
+      },
+      "address_type": "street",
+      "usaddress_type": "Street Address",
+      "repeated_labels": []
+     }
+    },
+    {
+     "input": "500 Elm St Apt 2, Orlando",
+     "record": {
+      "input": "500 Elm St Apt 2, Orlando",
+      "components": {
+       "street_number": "500",
+       "street_name": "ELM",
+       "street_suffix": "ST",
+       "unit_type": "APT",
+       "unit_number": "2",
+       "city": "ORLANDO"
+      },
+      "warnings": [
+       "missing_state",
+       "missing_zip",
+       "default_state_applied"
+      ],
+      "unparsed": null,
+      "key": "k6n:S|500||ELM|ST|||",
+      "key_unit": "k6n:S|500||ELM|ST||||2|",
+      "slug": "500-elm-st-apt-2-orlando",
+      "usps": {
+       "line1": "500 ELM ST APT 2",
+       "line2": null,
+       "last_line": "ORLANDO"
+      },
+      "reso": {
+       "StreetNumber": "500",
+       "StreetNumberNumeric": "500",
+       "StreetName": "ELM",
+       "StreetSuffix": "ST",
+       "UnitNumber": "APT 2",
+       "City": "ORLANDO",
+       "UnparsedAddress": "500 ELM ST APT 2, ORLANDO"
+      },
+      "place": {
+       "name": "ORLANDO",
+       "state": "FL",
+       "county": "ORANGE",
+       "kind": "municipality",
+       "source": "name"
+      },
+      "provenance": {
+       "library_version": "0.7.2",
+       "custom_layer": null
+      }
+     },
+     "tag": {
+      "input": "500 Elm St Apt 2, Orlando",
+      "tag": {
+       "AddressNumber": "500",
+       "StreetName": "Elm",
+       "StreetNamePostType": "St",
+       "OccupancyType": "Apt",
+       "OccupancyIdentifier": "2",
+       "PlaceName": "Orlando"
+      },
+      "address_type": "street",
+      "usaddress_type": "Street Address",
+      "repeated_labels": []
+     }
+    },
+    {
+     "input": "9 Pecan Ln, Austin",
+     "record": {
+      "input": "9 Pecan Ln, Austin",
+      "components": {
+       "street_number": "9",
+       "street_name": "PECAN",
+       "street_suffix": "LN",
+       "city": "AUSTIN"
+      },
+      "warnings": [
+       "missing_state",
+       "missing_zip"
+      ],
+      "unparsed": null,
+      "key": "k6n:S|9||PECAN|LN|||",
+      "key_unit": "k6n:S|9||PECAN|LN|||||",
+      "slug": "9-pecan-ln-austin",
+      "usps": {
+       "line1": "9 PECAN LN",
+       "line2": null,
+       "last_line": "AUSTIN"
+      },
+      "reso": {
+       "StreetNumber": "9",
+       "StreetNumberNumeric": "9",
+       "StreetName": "PECAN",
+       "StreetSuffix": "LN",
+       "City": "AUSTIN",
+       "UnparsedAddress": "9 PECAN LN, AUSTIN"
+      },
+      "place": null,
+      "provenance": {
+       "library_version": "0.7.2",
+       "custom_layer": null
+      }
+     },
+     "tag": {
+      "input": "9 Pecan Ln, Austin",
+      "tag": {
+       "AddressNumber": "9",
+       "StreetName": "Pecan",
+       "StreetNamePostType": "Ln",
+       "PlaceName": "Austin"
+      },
+      "address_type": "street",
+      "usaddress_type": "Street Address",
+      "repeated_labels": []
+     }
+    },
+    {
+     "input": "PO Box 7, Springfield",
+     "record": {
+      "input": "PO Box 7, Springfield",
+      "components": {
+       "po_box": "7",
+       "city": "SPRINGFIELD"
+      },
+      "warnings": [
+       "missing_state",
+       "missing_zip",
+       "default_state_applied"
+      ],
+      "unparsed": null,
+      "key": "k6n:P|7||",
+      "key_unit": "k6n:P|7||",
+      "slug": "po-box-7-springfield",
+      "usps": {
+       "line1": "PO BOX 7",
+       "line2": null,
+       "last_line": "SPRINGFIELD"
+      },
+      "reso": {
+       "StreetName": "PO BOX 7",
+       "City": "SPRINGFIELD",
+       "UnparsedAddress": "PO BOX 7, SPRINGFIELD"
+      },
+      "place": {
+       "name": "SPRINGFIELD",
+       "state": "FL",
+       "county": "BAY",
+       "kind": "municipality",
+       "source": "name"
+      },
+      "provenance": {
+       "library_version": "0.7.2",
+       "custom_layer": null
+      }
+     },
+     "tag": {
+      "input": "PO Box 7, Springfield",
+      "tag": {
+       "USPSBoxType": "PO Box",
+       "USPSBoxID": "7",
+       "PlaceName": "Springfield"
+      },
+      "address_type": "po_box",
+      "usaddress_type": "PO Box",
+      "repeated_labels": []
+     }
+    }
+   ]
+  },
+  {
+   "default_state": "Texas",
+   "rows": [
+    {
+     "input": "12 Oak Cr, Tampa",
+     "record": {
+      "input": "12 Oak Cr, Tampa",
+      "components": {
+       "street_number": "12",
+       "street_name": "OAK",
+       "street_suffix": "CIR",
+       "city": "TAMPA"
+      },
+      "warnings": [
+       "non_standard_abbreviation",
+       "missing_state",
+       "missing_zip"
+      ],
+      "unparsed": null,
+      "key": "k6n:S|12||OAK|CIR|||",
+      "key_unit": "k6n:S|12||OAK|CIR|||||",
+      "slug": "12-oak-cir-tampa",
+      "usps": {
+       "line1": "12 OAK CIR",
+       "line2": null,
+       "last_line": "TAMPA"
+      },
+      "reso": {
+       "StreetNumber": "12",
+       "StreetNumberNumeric": "12",
+       "StreetName": "OAK",
+       "StreetSuffix": "CIR",
+       "City": "TAMPA",
+       "UnparsedAddress": "12 OAK CIR, TAMPA"
+      },
+      "place": null,
+      "provenance": {
+       "library_version": "0.7.2",
+       "custom_layer": null
+      }
+     },
+     "tag": {
+      "input": "12 Oak Cr, Tampa",
+      "tag": {
+       "AddressNumber": "12",
+       "StreetName": "Oak",
+       "StreetNamePostType": "Cr",
+       "PlaceName": "Tampa"
+      },
+      "address_type": "street",
+      "usaddress_type": "Street Address",
+      "repeated_labels": []
+     }
+    },
+    {
+     "input": "500 Elm St Apt 2, Orlando",
+     "record": {
+      "input": "500 Elm St Apt 2, Orlando",
+      "components": {
+       "street_number": "500",
+       "street_name": "ELM",
+       "street_suffix": "ST",
+       "unit_type": "APT",
+       "unit_number": "2",
+       "city": "ORLANDO"
+      },
+      "warnings": [
+       "missing_state",
+       "missing_zip"
+      ],
+      "unparsed": null,
+      "key": "k6n:S|500||ELM|ST|||",
+      "key_unit": "k6n:S|500||ELM|ST||||2|",
+      "slug": "500-elm-st-apt-2-orlando",
+      "usps": {
+       "line1": "500 ELM ST APT 2",
+       "line2": null,
+       "last_line": "ORLANDO"
+      },
+      "reso": {
+       "StreetNumber": "500",
+       "StreetNumberNumeric": "500",
+       "StreetName": "ELM",
+       "StreetSuffix": "ST",
+       "UnitNumber": "APT 2",
+       "City": "ORLANDO",
+       "UnparsedAddress": "500 ELM ST APT 2, ORLANDO"
+      },
+      "place": null,
+      "provenance": {
+       "library_version": "0.7.2",
+       "custom_layer": null
+      }
+     },
+     "tag": {
+      "input": "500 Elm St Apt 2, Orlando",
+      "tag": {
+       "AddressNumber": "500",
+       "StreetName": "Elm",
+       "StreetNamePostType": "St",
+       "OccupancyType": "Apt",
+       "OccupancyIdentifier": "2",
+       "PlaceName": "Orlando"
+      },
+      "address_type": "street",
+      "usaddress_type": "Street Address",
+      "repeated_labels": []
+     }
+    },
+    {
+     "input": "9 Pecan Ln, Austin",
+     "record": {
+      "input": "9 Pecan Ln, Austin",
+      "components": {
+       "street_number": "9",
+       "street_name": "PECAN",
+       "street_suffix": "LN",
+       "city": "AUSTIN"
+      },
+      "warnings": [
+       "missing_state",
+       "missing_zip",
+       "default_state_applied"
+      ],
+      "unparsed": null,
+      "key": "k6n:S|9||PECAN|LN|||",
+      "key_unit": "k6n:S|9||PECAN|LN|||||",
+      "slug": "9-pecan-ln-austin",
+      "usps": {
+       "line1": "9 PECAN LN",
+       "line2": null,
+       "last_line": "AUSTIN"
+      },
+      "reso": {
+       "StreetNumber": "9",
+       "StreetNumberNumeric": "9",
+       "StreetName": "PECAN",
+       "StreetSuffix": "LN",
+       "City": "AUSTIN",
+       "UnparsedAddress": "9 PECAN LN, AUSTIN"
+      },
+      "place": {
+       "name": "AUSTIN",
+       "state": "TX",
+       "county": "TRAVIS",
+       "kind": "municipality",
+       "source": "name"
+      },
+      "provenance": {
+       "library_version": "0.7.2",
+       "custom_layer": null
+      }
+     },
+     "tag": {
+      "input": "9 Pecan Ln, Austin",
+      "tag": {
+       "AddressNumber": "9",
+       "StreetName": "Pecan",
+       "StreetNamePostType": "Ln",
+       "PlaceName": "Austin"
+      },
+      "address_type": "street",
+      "usaddress_type": "Street Address",
+      "repeated_labels": []
+     }
+    },
+    {
+     "input": "PO Box 7, Springfield",
+     "record": {
+      "input": "PO Box 7, Springfield",
+      "components": {
+       "po_box": "7",
+       "city": "SPRINGFIELD"
+      },
+      "warnings": [
+       "missing_state",
+       "missing_zip"
+      ],
+      "unparsed": null,
+      "key": "k6n:P|7||",
+      "key_unit": "k6n:P|7||",
+      "slug": "po-box-7-springfield",
+      "usps": {
+       "line1": "PO BOX 7",
+       "line2": null,
+       "last_line": "SPRINGFIELD"
+      },
+      "reso": {
+       "StreetName": "PO BOX 7",
+       "City": "SPRINGFIELD",
+       "UnparsedAddress": "PO BOX 7, SPRINGFIELD"
+      },
+      "place": null,
+      "provenance": {
+       "library_version": "0.7.2",
+       "custom_layer": null
+      }
+     },
+     "tag": {
+      "input": "PO Box 7, Springfield",
+      "tag": {
+       "USPSBoxType": "PO Box",
+       "USPSBoxID": "7",
+       "PlaceName": "Springfield"
+      },
+      "address_type": "po_box",
+      "usaddress_type": "PO Box",
+      "repeated_labels": []
+     }
+    }
+   ]
+  }
+ ],
  "anonymize": [
   {
    "seed": "7",

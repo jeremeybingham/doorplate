@@ -18,6 +18,9 @@ r.spans;      // component ranges in UTF-16 units: text.slice(start, end)
 
 dp.parseFields({ line1: "PO Box 12", city: "Reno", state: "NV", zip: "89501" });
 dp.parseBatch(["1 Main St, Reno NV 89501", "..."]); // { columns, rows } like `doorplate parse-file`
+dp.tag("PO Box 12, Reno NV 89501");      // [components, "PO Box"], like usaddress.tag
+dp.parseTokens("1 Main St");              // [["1", "AddressNumber"], ...], like usaddress.parse
+const fl = dp.parser({ defaultState: "FL" }); // a lookup hint for inputs with no state; fl.free() when done
 dp.anonymize("55 Bayview Dr", { seed: 7 }); // obfuscated text for a bug report, same as `doorplate anonymize --seed 7`
 ```
 

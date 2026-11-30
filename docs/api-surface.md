@@ -31,6 +31,9 @@ The differences are deliberate: RESO uses its own Data Dictionary names, and Rus
 - **Python.** `__all__` lists the public names; the helper modules `doorplate.pandas`, `.polars`, `.duckdb` and `doorplate.compat` are not re-exported at
   the top level. `parse` raises `ParseError`; the batch calls return `None` for an empty cell so one empty cell does not stop a batch. The type stubs
   (`__init__.pyi`) change in the same change as the API.
+- **JavaScript.** The names are camelCase (`parseFields`, `parseBatch`, `addressType`, `parseTokens`, `defaultState`); the records are the CLI JSON.
+  `parse` and `parseFields` return `{ input, error }` for an empty address; `tag`, `parseTokens` and `addressType` throw `ParseError`, as Python does; a
+  bad `defaultState` throws `RangeError`. The types are `src/index.d.ts` ([`javascript.md`](javascript.md)).
 - **Command line.** Subcommands, flags and JSON keys are stable; exit codes are 0 success, 1 a usage error, 2 an empty address. The CSV has no
   `addr_usps_line2` (it would always be empty). JSON key order is not a promise beyond "`input` first".
 - **Warning codes** are stable snake_case strings and `Warning` is `#[non_exhaustive]`: new codes may be added in a minor release, so consumers must not treat

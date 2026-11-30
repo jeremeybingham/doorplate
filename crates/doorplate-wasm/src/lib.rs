@@ -11,14 +11,20 @@
 //! `anonymize_batch` is the page's "Anonymize" mode for a CSV file: it rewrites many values with
 //! `doorplate::Anonymizer`, the same shape-keeping obfuscation as `doorplate anonymize`.
 //!
+//! `tag` and `parse_tokens` are the usaddress-style views (`doorplate parse --tag` and `--usaddress`).
+//!
+//! Parser settings: `parser_new` makes a parser with options (`{"default_state": "FL"}`) and answers
+//! `{"handle": n}`; `parser_select(n)` makes every later call use it, and `parser_free(n)` drops it. Handle 0 is
+//! the default parser, selected at start, so a page that never selects sees no change.
+//!
 //! The JSON is the command-line tool's record (`json::record`, so the demo
 //! cannot disagree with `doorplate parse`) plus `spans`: each component's
 //! range in the input, in UTF-16 units, which is how JavaScript indexes a
 //! string.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 
-use doorplate::{Anonymizer, FieldName, Fields, ParseError, ParsedAddress, Parser};
+use doorplate::{Anonymizer, FieldName, Fields, ParseError, ParseOptions, ParsedAddress, Parser};
 use serde_json::{json, Value};
 
 // The command-line tool's JSON builder, compiled in as is (it needs only
@@ -29,8 +35,46 @@ use serde_json::{json, Value};
 mod json;
 
 thread_local! {
-    static PARSER: Parser = Parser::new();
+    static DEFAULT: Parser = Parser::new();
+    /// Parsers made by `parser_new`, by handle; slot 0 stands for `DEFAULT` and stays empty. A freed slot is never
+    /// reused, so a stale handle is refused rather than reaching another parser.
+    static PARSERS: RefCell<Vec<Option<Parser>>> = const { RefCell::new(Vec::new()) };
+    static CURRENT: Cell<usize> = const { Cell::new(0) };
     static RESULT: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
+}
+
+/// Run `f` with the selected parser (the default one when handle 0 or a freed handle is selected).
+fn with_parser<R>(f: impl FnOnce(&Parser) -> R) -> R {
+    let i = CURRENT.get();
+    PARSERS.with(|ps| match ps.borrow().get(i).and_then(Option::as_ref) {
+        Some(p) => f(p),
+        None => DEFAULT.with(f),
+    })
+}
+
+/// `{"default_state": "FL"}` (the key missing or null for none) to a new parser's handle: `{"handle": n}`, or
+/// `{"error": ".."}` for a `default_state` that is not a US state, DC or territory.
+fn run_parser_new(json_text: &str) -> String {
+    let Ok(Value::Object(m)) = serde_json::from_str::<Value>(json_text) else {
+        return json!({ "error": "parser options must be a JSON object" }).to_string();
+    };
+    let mut options = ParseOptions::new();
+    match m.get("default_state") {
+        None | Some(Value::Null) => {}
+        Some(Value::String(s)) => options = options.default_state(s.as_str()),
+        Some(_) => return json!({ "error": "default_state must be a string" }).to_string(),
+    }
+    match Parser::with_options(options) {
+        Ok(p) => PARSERS.with(|ps| {
+            let mut ps = ps.borrow_mut();
+            if ps.is_empty() {
+                ps.push(None);
+            }
+            ps.push(Some(p));
+            json!({ "handle": ps.len() - 1 }).to_string()
+        }),
+        Err(e) => json!({ "error": e.to_string() }).to_string(),
+    }
 }
 
 /// The offset of byte `i` of `s` counted in UTF-16 units.
@@ -90,7 +134,25 @@ fn record(result: Result<ParsedAddress, ParseError>, input: &str) -> String {
 }
 
 fn run(input: &str) -> String {
-    record(PARSER.with(|p| p.parse(input)), input)
+    record(with_parser(|p| p.parse(input)), input)
+}
+
+/// `doorplate parse --tag`'s record (`tag`, `address_type`, `usaddress_type`, `repeated_labels`), or
+/// `{"input", "error"}` for input with no address text.
+fn run_tag(input: &str) -> String {
+    match with_parser(|p| p.parse(input)) {
+        Ok(a) => json::tag_record(input, Some(&a)).to_string(),
+        Err(e) => json!({ "input": input, "error": e.to_string() }).to_string(),
+    }
+}
+
+/// `doorplate parse --usaddress`'s record (`tags`: `[text, label, start, end]`, byte offsets), or
+/// `{"input", "error"}` for input with no address text.
+fn run_tokens(input: &str) -> String {
+    match with_parser(|p| p.parse(input)) {
+        Ok(a) => json::usaddress_record(input, &a.to_usaddress_tags()).to_string(),
+        Err(e) => json!({ "input": input, "error": e.to_string() }).to_string(),
+    }
 }
 
 /// `{"line1": ..., "line2": ..., "city": ..., "state": ..., "zip": ...}`, any
@@ -107,7 +169,7 @@ fn run_fields(json_text: &str) -> String {
         state: get("state"),
         zip: get("zip"),
     };
-    record(PARSER.with(|p| p.parse_fields(&fields)), "")
+    record(with_parser(|p| p.parse_fields(&fields)), "")
 }
 
 /// Many rows in one call (the CSV section of the demo page): `{"mode": "line", "rows": ["123 MAIN ST,
@@ -123,7 +185,7 @@ fn run_batch(json_text: &str) -> String {
         return json!({ "error": "the batch needs a `rows` array" }).to_string();
     };
     let fields_mode = m.get("mode").and_then(Value::as_str) == Some("fields");
-    let out: Vec<Value> = PARSER.with(|p| {
+    let out: Vec<Value> = with_parser(|p| {
         rows.iter()
             .map(|row| {
                 let parsed = if fields_mode {
@@ -239,6 +301,62 @@ pub unsafe extern "C" fn parse_batch(ptr: *const u8, len: usize) -> usize {
 pub unsafe extern "C" fn anonymize_batch(ptr: *const u8, len: usize) -> usize {
     let bytes = std::slice::from_raw_parts(ptr, len);
     store(run_anonymize(&String::from_utf8_lossy(bytes)))
+}
+
+/// The usaddress `tag()` view of the `len` bytes at `ptr` (see `run_tag`).
+///
+/// # Safety
+/// `ptr` must point to `len` initialized bytes.
+#[no_mangle]
+pub unsafe extern "C" fn tag(ptr: *const u8, len: usize) -> usize {
+    let bytes = std::slice::from_raw_parts(ptr, len);
+    store(run_tag(&String::from_utf8_lossy(bytes)))
+}
+
+/// The usaddress `parse()` view, token by token (see `run_tokens`).
+///
+/// # Safety
+/// `ptr` must point to `len` initialized bytes.
+#[no_mangle]
+pub unsafe extern "C" fn parse_tokens(ptr: *const u8, len: usize) -> usize {
+    let bytes = std::slice::from_raw_parts(ptr, len);
+    store(run_tokens(&String::from_utf8_lossy(bytes)))
+}
+
+/// A parser with settings, from JSON options (see `run_parser_new`). Selects nothing.
+///
+/// # Safety
+/// `ptr` must point to `len` initialized bytes.
+#[no_mangle]
+pub unsafe extern "C" fn parser_new(ptr: *const u8, len: usize) -> usize {
+    let bytes = std::slice::from_raw_parts(ptr, len);
+    store(run_parser_new(&String::from_utf8_lossy(bytes)))
+}
+
+/// Use parser `handle` for every later call. Returns 1, or 0 (and selects the default parser) when the handle is
+/// not live.
+#[no_mangle]
+pub extern "C" fn parser_select(handle: usize) -> u32 {
+    let live =
+        handle == 0 || PARSERS.with(|ps| ps.borrow().get(handle).is_some_and(Option::is_some));
+    CURRENT.set(if live { handle } else { 0 });
+    u32::from(live)
+}
+
+/// Drop parser `handle` (0, the default, is never dropped). When it was selected, the default parser is.
+#[no_mangle]
+pub extern "C" fn parser_free(handle: usize) {
+    if handle == 0 {
+        return;
+    }
+    PARSERS.with(|ps| {
+        if let Some(slot) = ps.borrow_mut().get_mut(handle) {
+            *slot = None;
+        }
+    });
+    if CURRENT.get() == handle {
+        CURRENT.set(0);
+    }
 }
 
 #[no_mangle]
@@ -435,6 +553,62 @@ mod tests {
         assert!(v["error"].is_string());
         let v: Value = serde_json::from_str(&run_batch(r#"{"mode": "line"}"#)).unwrap();
         assert!(v["error"].is_string());
+    }
+
+    #[test]
+    fn tag_and_tokens_are_the_command_line_views() {
+        let input = "123 N Main St Apt 4, Springfield IL 62704";
+        let a = Parser::new().parse(input).unwrap();
+        let t: Value = serde_json::from_str(&run_tag(input)).unwrap();
+        assert_eq!(t, json::tag_record(input, Some(&a)));
+        assert_eq!(t["address_type"], "street");
+        assert_eq!(t["tag"]["StreetName"], "Main");
+        let k: Value = serde_json::from_str(&run_tokens(input)).unwrap();
+        assert_eq!(k, json::usaddress_record(input, &a.to_usaddress_tags()));
+        for v in [run_tag(""), run_tokens("  ")] {
+            let v: Value = serde_json::from_str(&v).unwrap();
+            assert_eq!(v["error"], "address input is empty");
+        }
+    }
+
+    #[test]
+    fn parser_handles_select_free_and_refuse_bad_states() {
+        let new = |o: &str| serde_json::from_str::<Value>(&run_parser_new(o)).unwrap();
+        assert!(new(r#"{"default_state": "Narnia"}"#)["error"]
+            .as_str()
+            .unwrap()
+            .contains("Narnia"));
+        assert!(new(r#"{"default_state": 5}"#)["error"].is_string());
+        assert!(new("[]")["error"].is_string());
+        let h = new(r#"{"default_state": "FL"}"#)["handle"]
+            .as_u64()
+            .unwrap() as usize;
+        assert!(h > 0);
+        let plain = new("{}")["handle"].as_u64().unwrap() as usize;
+        assert_ne!(h, plain);
+
+        let input = "12 Oak Cr, Tampa";
+        let fl = Parser::with_options(ParseOptions::new().default_state("FL")).unwrap();
+        let want = serde_json::to_value(json::record(&fl.parse(input).unwrap())).unwrap();
+        assert_eq!(parser_select(h), 1);
+        let mut got = parsed(input);
+        got.as_object_mut().unwrap().remove("spans");
+        assert_eq!(got, want);
+
+        parser_free(h);
+        // Freeing the selected parser falls back to the default one; the handle is not reused.
+        let mut got = parsed(input);
+        got.as_object_mut().unwrap().remove("spans");
+        let base =
+            serde_json::to_value(json::record(&Parser::new().parse(input).unwrap())).unwrap();
+        assert_eq!(got, base);
+        assert_ne!(want, base, "the FL hint changes this record");
+        assert_eq!(parser_select(h), 0);
+        assert_eq!(parser_select(999), 0);
+        assert_eq!(parser_select(0), 1);
+        assert_ne!(new("{}")["handle"].as_u64().unwrap() as usize, h);
+        parser_free(0);
+        assert_eq!(parser_select(0), 1);
     }
 
     #[test]
