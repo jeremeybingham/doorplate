@@ -36,7 +36,8 @@ Point releases carry speed, tooling, documentation and opt-in output, never a ke
 `release/0.7.x` once `main` carries `k7` work. A CI guard fails a pull request that adds more than 1% instructions per parse.
 
 - **Post and figures (#835):** the 0.7.2 speed figures, the official showdown figures after the rerun, the post.
-- **Speed, later:** PGO for the release wheels (#888), the open leads #874 and #875, and the last 1% of the goal. Parked
+- **Speed, later:** the last 1% of the goal. Leads #874 and #875 are done; PGO for the release wheels measured −1.7% on
+  2026-11-29 and was not taken (#888). Parked
   until there is a reason (#712, closed): a duplicate-input memo and a smaller `ParsedAddress` (an API change).
 - **Puerto Rico follow-ups (#818, #833) and usaddress dependents (#723, #728, #731):** pudl was 86.0% in agreement on 0.7.0, not good enough to ask yet; the parse changes wait for 0.8.0.
 
