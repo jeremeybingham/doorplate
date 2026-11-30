@@ -97,14 +97,14 @@ To build from source, see [Getting started](https://doorplate.readthedocs.io/en/
 
 | | doorplate | usaddress | libpostal |
 |---|---|---|---|
-| **Parser Score**, [parser showdown](https://github.com/jeremeybingham/address-parser-showdown) (hand-labeled golden set and four outside sets; doorplate 0.7.1) | **91.8** | 84.7 | 80.8 |
+| **Parser Score**, [parser showdown](https://github.com/jeremeybingham/address-parser-showdown) (hand-labeled golden set and four outside sets; doorplate 0.7.3) | **92.0** | 84.9 | 81.0 |
 | Whole address right, showdown random public stratum (829 real address lines) | 93.7% | 93.0% | 91.3% |
 | Whole address right, [benchmark suite](docs/benchmark-suite.md), `natural` stratum (16,001 addresses in five styles) | 98.6% | 96.5% | 95.0% |
 | Whole address right, [geocode benchmark](https://github.com/zhengcongyin/geocoding-address-parsing-benchmark) `dev` split (60,522 one-line addresses) | 94.4% | 88.4% | 79.9% |
-| Strings per second from Python, one process | about 117,000 | about 9,000 | about 15,600 |
-| Memory after loading | 25 MB | 27 MB | about 3 GB |
+| Strings per second from Python, one process | about 116,000 | about 9,000 | about 15,000 |
+| Memory after loading | 27 MB | 27 MB | about 3 GB |
 
-Every row is from the showdown's pinned run of 2026-11-23: the published doorplate 0.7.1 (it parses exactly as 0.7.0),
+Every row is from the showdown's pinned run of 2026-11-30 (its v0.2.0): the published doorplate 0.7.3 (it parses exactly as 0.7.0),
 usaddress 0.5.16 and libpostal (Senzing model), at default settings on 4 CPUs. The geocode benchmark is Yin, Li and Goldberg,
 [arXiv:2310.14360](https://arxiv.org/abs/2310.14360). doorplate's author built the showdown: the method, the conflict of interest and
 every prediction file are in [its report](https://github.com/jeremeybingham/address-parser-showdown/blob/main/report/REPORT.md). These are measurements on a few data sets, not

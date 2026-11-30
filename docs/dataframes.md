@@ -19,14 +19,14 @@ versions with data of several shapes are in the [examples](https://github.com/je
 ## Batches and DataFrames
 
 `parse_many(texts)` takes a list or tuple of strings, releases the GIL, parses in parallel with Rust threads, and returns
-the results in order. On 100,000 addresses with 4 CPUs (`crates/doorplate-py/benchmarks/bench_batch.py`, 0.7.2 on 2026-11-24; more cores are faster):
+the results in order. On 100,000 addresses with 4 CPUs (`crates/doorplate-py/benchmarks/bench_batch.py`, 0.7.3 on 2026-11-30; more cores are faster):
 
 | | Time | Per second | Speed-up |
 |---|---|---|---|
-| a loop of `parse` | 0.61 s | 164,000 | 1x |
-| `parse_many` | 0.23 s | 435,000 | 2.7x |
-| DuckDB, `doorplate_parse(a)` with 7 columns | 0.27 s | 370,000 | 2.3x |
-| `pandas.parse_column` / `polars.parse_column`, the 15 default columns | 0.40 to 0.54 s | 185,000 to 250,000 | 1.1x to 1.5x |
+| a loop of `parse` | 0.62 s | 163,000 | 1x |
+| `parse_many` | 0.21 s | 474,000 | 2.9x |
+| DuckDB, `doorplate_parse(a)` with 7 columns | 0.27 s | 366,000 | 2.3x |
+| `pandas.parse_column` / `polars.parse_column`, the 15 default columns | 0.38 to 0.51 s | 196,000 to 262,000 | 1.2x to 1.6x |
 
 **Helpers.** Install the extra and parse a column in one call:
 

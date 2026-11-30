@@ -6,7 +6,8 @@ also standardizes, builds a key and reports diagnostics. This page compares the 
 line up, and how they were measured.
 
 **The figures are the parser showdown's**: doorplate, usaddress and libpostal with the Senzing model, on one neutral
-schema with a hand-labeled golden set. On its Parser Score doorplate has 90.9, usaddress 84.7 and libpostal 80.8; on
+schema with a hand-labeled golden set. On its Parser Score (v0.2.0 run, 2026-11-30, doorplate 0.7.3, which parses as
+0.7.0) doorplate has 92.0, usaddress 84.9 and libpostal 81.0; on
 ordinary public address lines the three are within 2.5 points. The tables are in
 [`benchmarks.md`](benchmarks.md#the-parser-showdown) (accuracy) and
 [`speed-and-size.md`](speed-and-size.md#against-usaddress-and-libpostal) (speed, memory, install size); the method is in
@@ -159,12 +160,12 @@ How to read it:
 - **Senzing's test set.** It is the nearest thing to held-out data, but nearly all of it is OpenStreetMap address tags written out as
   one line: clean, uniform input, close to what libpostal was trained on. libpostal leads doorplate there by one point, with intervals
   that overlap at the edges. Senzing's own US failure rate (4.58% in v1.2.0) uses a definition of failure that is not stated.
-- **Cost.** On one thread doorplate (`parse_tokens`) takes about a sixth of libpostal's time, and on four threads or processes it is
-  about 8.5 times as fast (the suite's `speed` on the code of 0.7.1, 2026-11-23; one run; 0.6.1 gave a fifth and 6.5 times). libpostal's README claims 10 to 30 thousand
-  addresses per second per thread; this is inside that range. The Senzing model is about 3 GB per process and loads in 3.5 to 6 s; the
-  default model (1.8 GB of data) was not measured. libpostal runs in its own processes, because a `parse_address` call holds the
-  Python GIL, and each process loads its own copy of the model: four workers took about 11,760 MB together against 253 MB for doorplate's
-  `parse_many` on all threads of one process.
+- **Cost.** doorplate is about 6.7 times as fast as libpostal on one thread (`parse_tokens`) and 8.7 times on four threads
+  against four processes (the suite's `speed`, 0.7.3, 2026-11-30; [figures](speed-and-size.md#the-suites-speed-run)).
+  libpostal's 16,000 strings per second per process is inside the 10 to 30 thousand its README claims. Its Senzing model is
+  about 3 GB per process and loads in about 4 s; the default model (1.8 GB of data) was not measured. A `parse_address` call
+  holds the Python GIL, so libpostal runs in separate processes, each with its own copy of the model: four took 11,764 MB
+  together, against 156 MB for doorplate's `parse_many` on four threads of one process.
 
 ## What a fair comparison needs
 

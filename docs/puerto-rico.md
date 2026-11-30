@@ -8,7 +8,7 @@ Read: Pub 28 section 29 (291 to 295), Appendices D5, H and I (I1 to I5); not App
 examples there are images; the addresses below copy their shapes. Pub 28 was last changed in October 2024
 (`tools/pub28/verify.py`) and has not changed these pages.
 
-Figures: 0.7.0 release candidate (`41c95be`), 2026-11-22, `doorplate parse` on one-line input unless a field form is named.
+Figures: 0.7.0, measured 2026-11-22 on the release candidate (`41c95be`, the parser code of the `v0.7.0` tag; 0.7.1 to 0.7.3 parse the same), `doorplate parse` on one-line input unless a field form is named.
 
 ## What Pub 28 says
 
