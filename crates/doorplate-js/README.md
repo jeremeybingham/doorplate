@@ -18,6 +18,7 @@ r.spans;      // component ranges in UTF-16 units: text.slice(start, end)
 
 dp.parseFields({ line1: "PO Box 12", city: "Reno", state: "NV", zip: "89501" });
 dp.parseBatch(["1 Main St, Reno NV 89501", "..."]); // { columns, rows } like `doorplate parse-file`
+dp.anonymize("55 Bayview Dr", { seed: 7 }); // obfuscated text for a bug report, same as `doorplate anonymize --seed 7`
 ```
 
 `init()` takes an optional source (bytes, a `WebAssembly.Module`, a URL or a `Response`) for runtimes that cannot

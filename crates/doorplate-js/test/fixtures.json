@@ -532,5 +532,157 @@
  ],
  "errors": [
   ""
+ ],
+ "anonymize": [
+  {
+   "seed": "7",
+   "rows": [
+    {
+     "input": "123 N Main St Apt 4, Springfield IL 62704",
+     "text": "316 N Lidu St Apt 3, Springfield IL 62789",
+     "faithful": true
+    },
+    {
+     "input": "1600 Elm Avenue NW, Washington DC 20500-0001",
+     "text": "4133 Pik Avenue NW, Washington DC 20583-0009",
+     "faithful": true
+    },
+    {
+     "input": "PO Box 12, Reno NV 89501",
+     "text": "PO Box 30, Reno NV 89518",
+     "faithful": true
+    },
+    {
+     "input": "PSC 123 Box 45, APO AE 09001",
+     "text": "PSC 316 Box 67, APO AE 09051",
+     "faithful": true
+    },
+    {
+     "input": "Calle 5 Urb Las Flores, San Juan PR 00901",
+     "text": "Bohap 8 Soz Tas Huteca, San Juan PR 00923",
+     "faithful": false
+    },
+    {
+     "input": "12 Café Ünïcode St, Miami FL 33101",
+     "text": "30 Tini Zahufuf St, Miami FL 33116",
+     "faithful": true
+    },
+    {
+     "input": "77 Emoji Rd 😀, Austin TX 78701",
+     "text": "73 Minub Rd 😀, Austin TX 78775",
+     "faithful": true
+    },
+    {
+     "input": "RR 2 Box 45, Cody WY 82414",
+     "text": "RR 7 Box 67, Cody WY 82415",
+     "faithful": true
+    },
+    {
+     "input": "500 S Glued Hwy 9 Suite 300 Tampa FL 33602",
+     "text": "601 S Cuviv Hwy 6 Suite 174 Tampa FL 33671",
+     "faithful": true
+    },
+    {
+     "input": "9 West 5th Street Unit B, New York NY 10001",
+     "text": "6 West 8th Street Unit B, New York NY 10087",
+     "faithful": true
+    },
+    {
+     "input": "General Delivery, Nome AK 99762",
+     "text": "General Delivery, Nome AK 99736",
+     "faithful": true
+    },
+    {
+     "input": "55 Bayview Dr",
+     "text": "13 Mivodig Dr",
+     "faithful": true
+    },
+    {
+     "input": "77 Bayview Dr",
+     "text": "73 Mivodig Dr",
+     "faithful": true
+    },
+    {
+     "input": "Suite 4B Harbor Plaza",
+     "text": "Suite 3B Harbor Plaza",
+     "faithful": true
+    }
+   ]
+  },
+  {
+   "seed": "18446744073709551611",
+   "rows": [
+    {
+     "input": "123 N Main St Apt 4, Springfield IL 62704",
+     "text": "881 N Hosi St Apt 1, Springfield IL 62756",
+     "faithful": true
+    },
+    {
+     "input": "1600 Elm Avenue NW, Washington DC 20500-0001",
+     "text": "1943 Hew Avenue NW, Washington DC 20520-0002",
+     "faithful": true
+    },
+    {
+     "input": "PO Box 12, Reno NV 89501",
+     "text": "PO Box 45, Reno NV 89593",
+     "faithful": true
+    },
+    {
+     "input": "PSC 123 Box 45, APO AE 09001",
+     "text": "PSC 881 Box 56, APO AE 09044",
+     "faithful": true
+    },
+    {
+     "input": "Calle 5 Urb Las Flores, San Juan PR 00901",
+     "text": "Pulas 6 Bep Zow Pavuwo, San Juan PR 00993",
+     "faithful": false
+    },
+    {
+     "input": "12 Café Ünïcode St, Miami FL 33101",
+     "text": "45 Nuwo Tofofeb St, Miami FL 33134",
+     "faithful": true
+    },
+    {
+     "input": "77 Emoji Rd 😀, Austin TX 78701",
+     "text": "26 Fewek Rd 😀, Austin TX 78754",
+     "faithful": true
+    },
+    {
+     "input": "RR 2 Box 45, Cody WY 82414",
+     "text": "RR 9 Box 56, Cody WY 82492",
+     "faithful": true
+    },
+    {
+     "input": "500 S Glued Hwy 9 Suite 300 Tampa FL 33602",
+     "text": "619 S Tucac Hwy 7 Suite 736 Tampa FL 33613",
+     "faithful": true
+    },
+    {
+     "input": "9 West 5th Street Unit B, New York NY 10001",
+     "text": "7 West 6th Street Unit B, New York NY 10017",
+     "faithful": true
+    },
+    {
+     "input": "General Delivery, Nome AK 99762",
+     "text": "General Delivery, Nome AK 99722",
+     "faithful": true
+    },
+    {
+     "input": "55 Bayview Dr",
+     "text": "48 Zizijat Dr",
+     "faithful": true
+    },
+    {
+     "input": "77 Bayview Dr",
+     "text": "26 Zizijat Dr",
+     "faithful": true
+    },
+    {
+     "input": "Suite 4B Harbor Plaza",
+     "text": "Suite 1B Harbor Plaza",
+     "faithful": true
+    }
+   ]
+  }
  ]
 }

@@ -70,3 +70,39 @@ test("init accepts bytes and a compiled module", async () => {
   const b = await init(await WebAssembly.compile(bytes));
   assert.equal(a.parse("1 Main St, Reno NV 89501").key, b.parse("1 Main St, Reno NV 89501").key);
 });
+
+test("anonymize matches `doorplate anonymize --seed N`, text and faithful, seeds above 2^53 included", () => {
+  for (const { seed, rows } of fixtures.anonymize) {
+    const a = dp.anonymizer({ seed: BigInt(seed) });
+    assert.equal(a.seed, BigInt(seed));
+    const many = a.anonymizeMany(rows.map((r) => r.input));
+    rows.forEach((want, i) => {
+      assert.deepEqual(many[i], { text: want.text, faithful: want.faithful }, `row ${i}, seed ${seed}`);
+      assert.deepEqual(a.anonymize(want.input), many[i]);
+      assert.equal(dp.anonymize(want.input, { seed }), want.text); // decimal text works too
+    });
+  }
+});
+
+test("anonymize: one seed gives one replacement per value, across calls and chunks", () => {
+  const a = dp.anonymizer({ seed: 7 });
+  const word = (t) => t.split(" ")[1];
+  const many = a.anonymizeMany(Array.from({ length: 10005 }, (_, i) => `${i + 1} Bayview Dr`));
+  assert.equal(many.length, 10005);
+  assert.equal(word(many[0].text), word(many[10004].text));
+  assert.equal(word(a.anonymize("9 Bayview Dr").text), word(many[0].text));
+  assert.deepEqual(a.anonymizeMany([]), []);
+  assert.equal(dp.anonymize("55 Bayview Dr", { seed: 7 }), dp.anonymizer({ seed: 7n }).anonymize("55 Bayview Dr").text);
+});
+
+test("anonymize: a random seed when none is given; bad seeds throw", () => {
+  const a = dp.anonymizer();
+  const b = dp.anonymizer({ seed: null });
+  assert.equal(typeof a.seed, "bigint");
+  assert.notEqual(a.seed, b.seed);
+  assert.equal(dp.anonymizer({ seed: a.seed }).anonymize("55 Bayview Dr").text, a.anonymize("55 Bayview Dr").text);
+  assert.equal(typeof dp.anonymize("55 Bayview Dr"), "string");
+  for (const seed of [-1, 1.5, 2 ** 53, "12a", "", 1n << 64n, -1n, {}]) {
+    assert.throws(() => dp.anonymizer({ seed }), RangeError, String(seed));
+  }
+});

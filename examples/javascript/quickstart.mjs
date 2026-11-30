@@ -20,3 +20,8 @@ console.log("fields key:", f.key);
 const batch = dp.parseBatch(["1 Main St, Reno NV 89501", "", "RR 2 Box 14, Ocala FL 34470"]);
 const keyCol = batch.columns.indexOf("key");
 batch.rows.forEach((row, i) => console.log(`row ${i}:`, row ? row[keyCol] : null));
+
+// Obfuscate lines before sharing them: the same seed gives the same replacements (not anonymity).
+const a = dp.anonymizer({ seed: 7 });
+for (const { text, faithful } of a.anonymizeMany(["55 Bayview Dr, Tampa FL 33602", "77 Bayview Dr"]))
+  console.log("anon:  ", text, faithful ? "(parses the same)" : "(parses differently)");

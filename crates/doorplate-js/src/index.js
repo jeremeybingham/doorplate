@@ -12,6 +12,21 @@ const decoder = new TextDecoder();
 // ten with 10,000 (one huge JSON string in and out), so `parseBatch` splits large inputs.
 const BATCH_CHUNK = 10000;
 
+const U64_MAX = (1n << 64n) - 1n;
+
+// A seed as the decimal text of a whole number from 0 to 2^64 - 1 (the Rust `u64`), so a seed from Python or the
+// command line gives the same output here. Numbers must be safe integers; larger seeds go as a bigint or a string.
+function seedText(seed) {
+  let n;
+  if (typeof seed === "bigint") n = seed;
+  else if (typeof seed === "number" && Number.isSafeInteger(seed)) n = BigInt(seed);
+  else if (typeof seed === "string" && /^[0-9]+$/.test(seed)) n = BigInt(seed);
+  if (n === undefined || n < 0n || n > U64_MAX) {
+    throw new RangeError("doorplate: seed must be a whole number from 0 to 2^64 - 1 (a bigint or a string above 2^53)");
+  }
+  return n.toString();
+}
+
 async function readSource(source) {
   if (source === undefined) source = new URL("../doorplate.wasm", import.meta.url);
   source = await source;
@@ -43,6 +58,13 @@ async function readSource(source) {
  */
 export async function init(source) {
   const module = await readSource(source);
+  // A random seed for `anonymize` when none is given (a wasm module has no randomness of its own). Node 18 has
+  // Web Crypto only as `node:crypto`'s `webcrypto`.
+  const crypto = globalThis.crypto ?? (await import("node:crypto").catch(() => null))?.webcrypto;
+  function randomSeed() {
+    if (!crypto?.getRandomValues) throw new Error("doorplate: no Web Crypto here to draw a seed; pass { seed }");
+    return crypto.getRandomValues(new BigUint64Array(1))[0].toString();
+  }
   let wasm = (await WebAssembly.instantiate(module, {})).exports;
 
   // One call: copy the input in, run, copy the result out. Memory is read fresh after the call because the
@@ -75,6 +97,27 @@ export async function init(source) {
 
   const columns = call("parse_batch", JSON.stringify({ mode: "line", rows: [] })).columns;
 
+  // `seed` is decimal text spliced into the JSON as a number: JSON.stringify cannot write a u64.
+  function anonymizeRows(seed, texts) {
+    const out = [];
+    for (let i = 0; i < texts.length; i += BATCH_CHUNK) {
+      const rows = JSON.stringify(texts.slice(i, i + BATCH_CHUNK).map(String));
+      const r = call("anonymize_batch", `{"seed":${seed},"rows":${rows}}`);
+      if (r.error) throw new Error(`doorplate: ${r.error}`);
+      for (const [text, faithful] of r.rows) out.push({ text, faithful });
+    }
+    return out;
+  }
+
+  function anonymizer(options = {}) {
+    const seed = options.seed === undefined || options.seed === null ? randomSeed() : seedText(options.seed);
+    return {
+      seed: BigInt(seed),
+      anonymize: (text) => anonymizeRows(seed, [text])[0],
+      anonymizeMany: (texts) => anonymizeRows(seed, texts),
+    };
+  }
+
   return {
     /** The parser's version, e.g. "0.7.2". */
     version: call("parse", "1 A St, Reno NV 89501").provenance.library_version,
@@ -96,5 +139,14 @@ export async function init(source) {
       }
       return { columns, rows: out };
     },
+    /**
+     * Obfuscate address-like text, keeping its shape (`Anonymizer` in Rust and Python): digits and unknown words
+     * change; suffixes, directionals, unit words, states, the city and the first three ZIP digits stay. With
+     * `{ seed }` the output repeats, and matches Python and `doorplate anonymize --seed` for the same seed; without
+     * one a random seed is drawn. Obfuscation, not anonymity: read the output before you share it.
+     */
+    anonymizer,
+    /** Obfuscate one text (see `anonymizer`) and return the text only, like Python's `doorplate.anonymize()`. */
+    anonymize: (text, options) => anonymizer(options).anonymize(text).text,
   };
 }

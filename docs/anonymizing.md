@@ -1,6 +1,6 @@
 # Anonymizing address data for sharing
 
-`doorplate anonymize` (the command), `doorplate.Anonymizer` (Python) and `doorplate::Anonymizer` (Rust) rewrite
+`doorplate anonymize` (the command), `doorplate.Anonymizer` (Python), `doorplate::Anonymizer` (Rust) and `dp.anonymizer()` (JavaScript) rewrite
 address-like text so it can go into a bug report, an issue or a test case: the digits and the names change, and the
 shape stays. This is obfuscation that keeps the shape, **not anonymity**. Read the output before you share it.
 
@@ -117,6 +117,23 @@ println!("{} (parser reads it the same: {})", r.text, r.faithful);
 
 `Anonymized` is `#[non_exhaustive]` (read its fields; do not build one). The anonymizer holds a parser, so build it once and reuse it.
 
+### JavaScript
+
+```js
+import { init } from "doorplate";
+const dp = await init();
+
+const a = dp.anonymizer({ seed: 7 });         // no seed picks a random one; a.seed reads it back (a bigint)
+const r = a.anonymize("123 N Zephyrmill Ave Apt 4, Miami, FL 33101");
+r.text; r.faithful;                           // the same as Python and `doorplate anonymize --seed 7`
+a.anonymizeMany(lines);                       // [{ text, faithful }, ...] in order
+dp.anonymize("55 Bayview Dr");                // just the text, with a new random seed each call
+```
+
+A seed is a whole number from 0 to 2^64 - 1; one above 2^53 does not fit a JavaScript number, so pass it as a bigint
+(`18446744073709551611n`) or a decimal string. The random seed comes from Web Crypto. More in
+[`javascript.md`](javascript.md).
+
 ## Columns, lines and files
 
 The unit of work is one text value. Each value is anonymized on its own, so:
@@ -148,7 +165,7 @@ Each value is parsed before and after, and `faithful` says whether the parser re
 same warnings, the same suffix, directionals, unit designators, state and city, a ZIP of the same length, and the same
 *shape* (letters `a`, digits `9`, runs collapsed) for the street number, street name, unit number, PO box, attention line and
 leftover text. A value that did not parse before and does not after counts as faithful; one that parsed before and not
-after, or the reverse, does not. The CLI prints the share; Python and Rust give it per value.
+after, or the reverse, does not. The CLI prints the share; Python, Rust and JavaScript give it per value.
 
 `faithful` answers "will a bug I saw in the original still show up in the copy?" It is a good sign, not a proof: it compares
 what doorplate sees, and a different tool could read the two differently.
