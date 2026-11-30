@@ -140,7 +140,8 @@ The benchmark suite scores the letter-after-number reading as a convention in it
 ## How the two are compared
 
 The headline comparison, with libpostal as well, is the parser showdown ([`benchmarks.md`](benchmarks.md#the-parser-showdown)):
-doorplate 90.9, usaddress 84.7 on its Parser Score, and too close to tell apart on ordinary public address lines. This
+doorplate 92.0, usaddress 84.9 on its Parser Score (v0.2.0 run, 2026-11-30, doorplate 0.7.3, which parses as 0.7.0), and
+too close to tell apart on ordinary public address lines. This
 section is how this repository's own tools compare the two.
 
 `tools/compare/compare_usaddress.py` runs both parsers on the same strings and
@@ -199,6 +200,6 @@ suite ([`benchmark-suite.md`](benchmark-suite.md)) is built for that, and
 
 ### How closely `tag()` agrees
 
-On usaddress's test strings that use only modeled labels (0.3.0, 2026-10-20), the joined `tag()` dicts are identical on 99.3% and
-the address type on 99.8%. The differences are boundary choices (see the label conventions above) and labels doorplate does not
+On the 8,103 usaddress test strings that use only modeled labels (0.7.3, which parses as 0.7.0; 2026-11-30), the joined `tag()`
+dicts are identical on 99.2% and the address type on 99.9%. The differences are boundary choices (see the label conventions above) and labels doorplate does not
 model. Rerun the `tag` mode after a parser change; it prints every label that differs.
