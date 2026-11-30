@@ -7,6 +7,10 @@ change to what an input produces needs a new key version.
 
 ## [Unreleased]
 
+### Added
+
+- **`anonymizer()` and `anonymize()` in the JavaScript package (#886).** The Python `Anonymizer` and `anonymize` over the wasm `anonymize_batch`: `{ text, faithful }` per value, the same output as `doorplate anonymize --seed N`, u64 seeds as a bigint or a decimal string, a random seed from Web Crypto when none is given. The parity fixtures (`tools/js_fixtures.py`) now hold anonymized rows for two seeds. No Rust change.
+
 ### Changed
 
 - **Faster parsing, about 1.9% fewer instructions per parse** (callgrind, 20,000 parses, #875). The check that a lexicon spelling is already a key is inlined at each lookup, and the rewrite for one that is not is kept out of line. Keys, warnings and units are unchanged.

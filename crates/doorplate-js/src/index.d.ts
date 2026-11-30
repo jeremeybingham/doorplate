@@ -49,12 +49,39 @@ export interface BatchResult {
   rows: (string[] | null)[];
 }
 
+/** Anything that is a whole number from 0 to 2^64 - 1: a safe-integer number, a bigint, or decimal text. */
+export type Seed = number | bigint | string;
+
+export interface AnonymizeOptions {
+  /** Repeat the output (and match Python and the command line for the same seed). Leave out for a random one. */
+  seed?: Seed | null;
+}
+
+/** An obfuscated text and whether the parser reads it like the original. */
+export interface Anonymized {
+  text: string;
+  /** Same address type, warnings, kept words and shapes when parsed again. `false` is not an error. */
+  faithful: boolean;
+}
+
+/** Shape-keeping obfuscation with one seed: the same value gets the same replacement every time. */
+export interface Anonymizer {
+  /** The seed in use; pass it back as `{ seed }` to repeat the output. */
+  readonly seed: bigint;
+  anonymize(text: string): Anonymized;
+  anonymizeMany(texts: string[]): Anonymized[];
+}
+
 export interface Doorplate {
   readonly version: string;
   parse(address: string): ParseResult;
   parseFields(fields: Fields): ParseResult;
   parseBatch(rows: string[], mode?: "line"): BatchResult;
   parseBatch(rows: (string | null)[][], mode: "fields"): BatchResult;
+  /** Obfuscation, not anonymity: read the output before you share it. */
+  anonymizer(options?: AnonymizeOptions): Anonymizer;
+  /** One text, the text only (like Python's `doorplate.anonymize()`). */
+  anonymize(text: string, options?: AnonymizeOptions): string;
 }
 
 export function init(source?: Source): Promise<Doorplate>;

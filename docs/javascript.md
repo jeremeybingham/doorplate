@@ -36,6 +36,11 @@ const r = dp.parse("123 N Main St Apt 4, Springfield IL 62704");
   (`"fields"`) and returns `{ columns, rows }`, the columns of `doorplate parse-file`; a row with no address text
   is `null`. Large inputs are split into 10,000-row calls inside the package (one 100,000-row call is several
   times slower per row).
+- `anonymizer({ seed })` and `anonymize(text, { seed })` are the Python `Anonymizer` and `anonymize`: the same
+  replacements as `doorplate anonymize --seed N` for the same seed. `anonymizer()` returns `{ seed, anonymize(text),
+  anonymizeMany(texts) }`, each result `{ text, faithful }`; `seed` is a bigint, and a seed above 2^53 is passed as a
+  bigint or a decimal string. Without a seed it is random (Web Crypto). Obfuscation, not anonymity:
+  [anonymizing.md](anonymizing.md).
 - `version` is the parser's version.
 
 ## Loading the wasm
@@ -52,5 +57,5 @@ package loads no third-party script; its only network use is fetching its own `.
 
 ## Not in this package yet
 
-A CommonJS build, Python-parity helpers (key helpers, custom layers,
-`anonymize`) and a recipe for edge runtimes. They are follow-ups on #878. The release is `release-npm.yml` (trusted publishing, provenance), run by a `v*` tag with the other two release workflows.
+A CommonJS build, Python-parity helpers (`addressType`, `tag`, `parseTokens`, `defaultState`, custom layers)
+and a recipe for edge runtimes. They are planned in #886. The release is `release-npm.yml` (trusted publishing, provenance), run by a `v*` tag with the other two release workflows.
