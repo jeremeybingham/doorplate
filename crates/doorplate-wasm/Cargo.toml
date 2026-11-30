@@ -14,7 +14,7 @@ publish = false
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-doorplate = { workspace = true }
+doorplate = { workspace = true, features = ["custom-layer"] }
 serde = "1"
 serde_json = { version = "1", features = ["preserve_order"] }
 

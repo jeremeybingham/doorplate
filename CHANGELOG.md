@@ -9,6 +9,8 @@ change to what an input produces needs a new key version.
 
 ### Added
 
+- **Custom layers in the JavaScript package: `loadLayer()` and `parser({ customLayer })` (#886).** `loadLayer` takes the layer files as strings and calls `CustomLayer::from_sources`; a layer with problems throws `LayerError` with the Python message and a `problems` list. The wasm build turns on the `custom-layer` feature (new export `layer_load`, `parser_new` takes `custom_layer`): packed 2.02 MB to 2.13 MB, under the 2.5 MB budget. The fixtures add the demo layer's `doorplate parse --custom-layer` and `layer check` output. The `provenance.custom_layer` type in `index.d.ts` is now the `{ name, version, fingerprint }` object the records hold. No parse output or key change without a layer.
+
 - **`anonymizer()` and `anonymize()` in the JavaScript package (#886).** The Python `Anonymizer` and `anonymize` over the wasm `anonymize_batch`: `{ text, faithful }` per value, the same output as `doorplate anonymize --seed N`, u64 seeds as a bigint or a decimal string, a random seed from Web Crypto when none is given. The parity fixtures (`tools/js_fixtures.py`) now hold anonymized rows for two seeds. No Rust change.
 
 - **`addressType`, `tag`, `parseTokens` and `parser({ defaultState })` in the JavaScript package (#886).** The Python `address_type`, `tag` and `parse_tokens` (`ParseError` on empty input), and a parser with a state hint that has the same methods and a `free()`. New wasm exports `tag`, `parse_tokens`, `parser_new`, `parser_select` and `parser_free`; the existing exports are unchanged, so the demo works as before. The fixtures add `doorplate parse --tag`, `--usaddress` and `--default-state` output. No parse output or key change.

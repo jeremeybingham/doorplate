@@ -6,7 +6,7 @@ state-specific reading of a spelling. It is loaded at run time, checked against 
 parse it touches.
 
 A layer can hold spellings, word lists, state-scoped readings, places and ZIPs. It works in the core library (the
-`custom-layer` cargo feature), the command line and Python. This page covers the [demo layer](#the-demo-layer), how to
+`custom-layer` cargo feature), the command line, Python and JavaScript ([`loadLayer`](javascript.md#custom-layers)). This page covers the [demo layer](#the-demo-layer), how to
 [write your own](#writing-your-own-layer), a [prompt for an LLM](#a-prompt-for-an-llm) that drafts one, the [files](#the-files) and
 the [rules](#rules).
 
@@ -32,7 +32,7 @@ invented. Try it:
 
 ```sh
 $ doorplate layer check examples/layers/riverbend-demo
-ok: layer riverbend-demo 1 (fingerprint fa57dd40301d6dfe)
+ok: layer riverbend-demo 1 (fingerprint ae19ce146a5fcf10)
 $ doorplate parse "120 Fern Hollow Trayl, Fern Holow, WA 98991" --display
 120 Fern Hollow Trayl
 Fern Holow WA 98991

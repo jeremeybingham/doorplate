@@ -57,6 +57,32 @@ fl.free();
   methods are the default parser, which needs no freeing.
 - `version` is the parser's version.
 
+## Custom layers
+
+A [custom layer](custom-layers.md) works as it does in Python, from the text of its files:
+
+```js
+import { readFileSync } from "node:fs";
+const dir = "examples/layers/riverbend-demo";
+const read = (f) => readFileSync(`${dir}/${f}`, "utf8");
+const layer = dp.loadLayer({ layer: read("layer.toml"), aliases: read("aliases.toml"),
+                             places: read("places.tsv"), zips: read("zips.tsv") });
+layer.fingerprint;                               // "ae19ce146a5fcf10", the same as `doorplate layer check`
+const rb = dp.parser({ customLayer: layer });    // may also take defaultState
+rb.parse("120 Fern Hollow Trayl, Fern Holow, WA 98991").key;  // "k6:S|120||FERN HOLLOW|TRL||WA|98991"
+```
+
+- `loadLayer({ layer, aliases, overrides, places, zips })` takes the files as strings (`layer` is required, the
+  others are optional) and returns `{ name, version, fingerprint, counts }`, frozen. In a browser, read them with
+  `fetch(url).then((r) => r.text())` or from a file input.
+- A layer with problems throws `LayerError` (exported), whose message is the Python one and whose `problems` lists
+  each one; a missing `layer` or a value that is not a string throws `TypeError`.
+- The layer is used only by a parser made with `parser({ customLayer })`; the top-level methods never use it. Records
+  from that parser have `provenance.custom_layer` set to `{ name, version, fingerprint }`.
+- A loaded layer stays in the wasm memory until the page or process ends; loading the same text again reuses it.
+  Two loads of the same text give two objects with the same `fingerprint`. A layer belongs to the `init()` that
+  loaded it.
+
 ## Loading the wasm
 
 `init()` reads the packaged `doorplate.wasm`: with `fs` in Node, and through `fetch(new URL("../doorplate.wasm",
@@ -65,10 +91,10 @@ import.meta.url))` in a browser or bundler (checked with Vite). Pass your own so
 
 ## Size, speed, privacy
 
-2.0 MB packed, 5.6 MB unpacked, 1.5 MB brotli; init about 22 ms; one `parse` about 53 µs, `parseBatch` about
+2.1 MB packed, 5.9 MB unpacked, 1.6 MB brotli; init about 22 ms; one `parse` about 53 µs, `parseBatch` about
 23 µs a row (Node 20, 2026-11-24, `docs/speed-and-size.md` has the native figures). Nothing is uploaded and the
 package loads no third-party script; its only network use is fetching its own `.wasm` in a browser.
 
 ## Not in this package yet
 
-A CommonJS build, custom layers (`customLayer`) and a recipe for edge runtimes. They are planned in #886. The release is `release-npm.yml` (trusted publishing, provenance), run by a `v*` tag with the other two release workflows.
+A CommonJS build and a recipe for edge runtimes. They are planned in #886. The release is `release-npm.yml` (trusted publishing, provenance), run by a `v*` tag with the other two release workflows.

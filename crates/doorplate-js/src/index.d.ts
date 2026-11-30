@@ -22,8 +22,36 @@ export interface ParsedRecord {
   usps: { line1: string | null; line2: string | null; last_line: string | null };
   reso: Record<string, string>;
   place: Record<string, string> | null;
-  provenance: { library_version: string; custom_layer: string | null };
+  provenance: { library_version: string; custom_layer: LayerInfo | null };
   spans: Span[];
+}
+
+/** Which custom layer a parse used (`provenance.custom_layer`). */
+export interface LayerInfo {
+  name: string;
+  version: string;
+  /** 16 hex digits over the layer's files; it changes when any byte changes. */
+  fingerprint: string;
+}
+
+/** The text of a layer's files. Only `layer` is required. */
+export interface LayerFiles {
+  /** `layer.toml`: `name`, `version`, optional `notes`. */
+  layer: string;
+  /** `aliases.toml`: spellings of the base tables and additions to the word lists. */
+  aliases?: string | null;
+  /** `overrides.toml`: state-scoped readings of a spelling. */
+  overrides?: string | null;
+  /** `places.tsv`: places (and their misspellings) to add. */
+  places?: string | null;
+  /** `zips.tsv`: ZIPs to add, each naming its place. */
+  zips?: string | null;
+}
+
+/** A loaded custom layer, from `loadLayer`. Pass it to `parser({ customLayer })`. */
+export interface CustomLayer extends LayerInfo {
+  /** What the layer holds, as `{ what: count }` (what is empty is left out). */
+  readonly counts: Readonly<Record<string, number>>;
 }
 
 /** What `parse` returns for input it cannot parse (an empty string). */
@@ -95,10 +123,13 @@ export interface ParseMethods {
 export interface ParserOptions {
   /** A USPS code or a state name: a lookup hint when the input names no state. It never fills `state`. */
   defaultState?: string | null;
+  /** A layer from `loadLayer` on the same instance. */
+  customLayer?: CustomLayer | null;
 }
 
 export interface Parser extends ParseMethods {
   readonly defaultState: string | null;
+  readonly customLayer: CustomLayer | null;
   /** Release the parser. Using it afterwards throws; a second call does nothing. */
   free(): void;
 }
@@ -107,6 +138,8 @@ export interface Doorplate extends ParseMethods {
   readonly version: string;
   /** A parser with settings. Throws `RangeError` for a `defaultState` that is not a US state, DC or territory. */
   parser(options?: ParserOptions): Parser;
+  /** Load a custom layer from the text of its files. Throws `LayerError` listing every problem. */
+  loadLayer(files: LayerFiles): CustomLayer;
   /** Obfuscation, not anonymity: read the output before you share it. */
   anonymizer(options?: AnonymizeOptions): Anonymizer;
   /** One text, the text only (like Python's `doorplate.anonymize()`). */
@@ -115,5 +148,10 @@ export interface Doorplate extends ParseMethods {
 
 /** Input with no address text, from `tag`, `parseTokens` and `addressType`. */
 export class ParseError extends Error {}
+
+/** A layer that cannot be loaded, from `loadLayer`. The message lists every problem. */
+export class LayerError extends Error {
+  readonly problems: string[];
+}
 
 export function init(source?: Source): Promise<Doorplate>;

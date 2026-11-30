@@ -22,6 +22,20 @@ export class ParseError extends Error {
   }
 }
 
+/**
+ * Thrown by `loadLayer` for a layer that cannot be loaded (Python's `doorplate.LayerError`). The message lists every
+ * problem, as Python's does; `problems` holds them one per entry.
+ */
+export class LayerError extends Error {
+  constructor(message, problems = []) {
+    super(message);
+    this.name = "LayerError";
+    this.problems = problems;
+  }
+}
+
+const LAYER_FILES = ["layer", "aliases", "overrides", "places", "zips"];
+
 // A seed as the decimal text of a whole number from 0 to 2^64 - 1 (the Rust `u64`), so a seed from Python or the
 // command line gives the same output here. Numbers must be safe integers; larger seeds go as a bigint or a string.
 function seedText(seed) {
@@ -138,6 +152,54 @@ export async function init(source) {
     };
   }
 
+  // Each loaded layer object to its file texts and its handle in the current instance (reloaded after a trap
+  // replaces the instance). A WeakMap, so only objects from `loadLayer` are accepted as `customLayer`.
+  const layers = new WeakMap();
+
+  function loadInto(entry) {
+    const r = call("layer_load", entry.text);
+    if (r.error) throw new LayerError(`doorplate: ${r.error}`, r.problems ?? []);
+    entry.handle = r.layer;
+    entry.made = generation;
+    return r;
+  }
+
+  /**
+   * Load a custom layer from the text of its files: `{ layer, aliases, overrides, places, zips }` (`layer.toml`,
+   * `aliases.toml`, `overrides.toml`, `places.tsv`, `zips.tsv`; only `layer` is required). Throws `LayerError`
+   * listing every problem. Use it with `parser({ customLayer })`.
+   */
+  function loadLayer(files) {
+    if (files === null || typeof files !== "object") throw new TypeError("doorplate: loadLayer takes { layer, aliases, ... }");
+    const sources = {};
+    for (const k of LAYER_FILES) {
+      const v = files[k];
+      if (v === undefined || v === null) continue;
+      if (typeof v !== "string") throw new TypeError(`doorplate: loadLayer: \`${k}\` must be the text of the file`);
+      sources[k] = v;
+    }
+    if (sources.layer === undefined) throw new TypeError("doorplate: loadLayer needs `layer`, the text of layer.toml");
+    const entry = { text: JSON.stringify(sources), handle: 0, made: -1 };
+    const r = loadInto(entry);
+    const layer = Object.freeze({
+      name: r.name,
+      version: r.version,
+      /** 16 hex digits over the layer's files; it changes when any byte changes. */
+      fingerprint: r.fingerprint,
+      /** What the layer holds, as `{ what: count }` (what is empty is left out). */
+      counts: Object.freeze(r.counts),
+    });
+    layers.set(layer, entry);
+    return layer;
+  }
+
+  function layerHandle(layer) {
+    const entry = layers.get(layer);
+    if (!entry) throw new TypeError("doorplate: customLayer must be a layer from this instance's loadLayer()");
+    if (entry.made !== generation) loadInto(entry);
+    return entry.handle;
+  }
+
   // The usaddress-style views: `doorplate parse --tag` and `--usaddress` records. Unlike `parse`, they throw for
   // input with no address text, as the Python functions do.
   function view(fn, text, handle) {
@@ -180,22 +242,27 @@ export async function init(source) {
   }
 
   /**
-   * A parser with settings: `{ defaultState }`, a USPS code or a state name used as a lookup hint when the input names
-   * no state (it never fills `state`). It has the same parse methods as the default one. Throws a `RangeError` for
-   * anything that is not a US state, DC or territory. Call `free()` when done with it.
+   * A parser with settings: `{ defaultState, customLayer }`. `defaultState` is a USPS code or a state name used as a
+   * lookup hint when the input names no state (it never fills `state`); `customLayer` is a layer from `loadLayer`.
+   * It has the same parse methods as the default one. Throws a `RangeError` for a `defaultState` that is not a US
+   * state, DC or territory. Call `free()` when done with it.
    */
   function parser(options = {}) {
     const opts = {};
     if (options.defaultState !== undefined && options.defaultState !== null) {
       opts.default_state = String(options.defaultState);
     }
-    const text = JSON.stringify(opts);
+    const customLayer = options.customLayer ?? null;
+    if (customLayer !== null && !layers.has(customLayer)) {
+      throw new TypeError("doorplate: customLayer must be a layer from this instance's loadLayer()");
+    }
     let handle = 0;
     let made = -1; // the instance generation the handle belongs to
     let freed = false;
     function current() {
       if (freed) throw new Error("doorplate: this parser was freed");
       if (made !== generation) {
+        const text = JSON.stringify(customLayer === null ? opts : { ...opts, custom_layer: layerHandle(customLayer) });
         const r = call("parser_new", text);
         if (r.error) throw new RangeError(`doorplate: ${r.error}`);
         handle = r.handle;
@@ -208,6 +275,8 @@ export async function init(source) {
       ...methods(current),
       /** The `defaultState` option as given, or null. */
       defaultState: opts.default_state ?? null,
+      /** The `customLayer` option as given, or null. */
+      customLayer,
       /** Release the parser inside the WebAssembly instance. Using it afterwards throws; a second `free()` does nothing. */
       free() {
         if (freed) return;
@@ -225,6 +294,7 @@ export async function init(source) {
     version: call("parse", "1 A St, Reno NV 89501").provenance.library_version,
     ...methods(() => 0),
     parser,
+    loadLayer,
     /**
      * Obfuscate address-like text, keeping its shape (`Anonymizer` in Rust and Python): digits and unknown words
      * change; suffixes, directionals, unit words, states, the city and the first three ZIP digits stay. With

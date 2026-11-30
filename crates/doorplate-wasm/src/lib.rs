@@ -13,7 +13,11 @@
 //!
 //! `tag` and `parse_tokens` are the usaddress-style views (`doorplate parse --tag` and `--usaddress`).
 //!
-//! Parser settings: `parser_new` makes a parser with options (`{"default_state": "FL"}`) and answers
+//! Custom layers: `layer_load` takes the text of a layer's files (`{"layer": "..", "aliases": "..", "overrides": "..",
+//! "places": "..", "zips": ".."}`, all but `layer` optional) and answers `{"layer": n, "name", "version", "fingerprint",
+//! "counts"}`, or `{"error", "problems"}` with every problem found (`CustomLayer::from_sources`; no file system needed).
+//!
+//! Parser settings: `parser_new` makes a parser with options (`{"default_state": "FL", "custom_layer": n}`) and answers
 //! `{"handle": n}`; `parser_select(n)` makes every later call use it, and `parser_free(n)` drops it. Handle 0 is
 //! the default parser, selected at start, so a page that never selects sees no change.
 //!
@@ -24,7 +28,10 @@
 
 use std::cell::{Cell, RefCell};
 
-use doorplate::{Anonymizer, FieldName, Fields, ParseError, ParseOptions, ParsedAddress, Parser};
+use doorplate::{
+    Anonymizer, CustomLayer, FieldName, Fields, LayerSources, ParseError, ParseOptions,
+    ParsedAddress, Parser,
+};
 use serde_json::{json, Value};
 
 // The command-line tool's JSON builder, compiled in as is (it needs only
@@ -40,6 +47,9 @@ thread_local! {
     /// reused, so a stale handle is refused rather than reaching another parser.
     static PARSERS: RefCell<Vec<Option<Parser>>> = const { RefCell::new(Vec::new()) };
     static CURRENT: Cell<usize> = const { Cell::new(0) };
+    /// Layers loaded by `layer_load`, by handle. A layer's data is kept for the life of the instance (the core
+    /// leaks it and loads equal content once), so there is nothing to free.
+    static LAYERS: RefCell<Vec<CustomLayer>> = const { RefCell::new(Vec::new()) };
     static RESULT: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
 }
 
@@ -52,8 +62,9 @@ fn with_parser<R>(f: impl FnOnce(&Parser) -> R) -> R {
     })
 }
 
-/// `{"default_state": "FL"}` (the key missing or null for none) to a new parser's handle: `{"handle": n}`, or
-/// `{"error": ".."}` for a `default_state` that is not a US state, DC or territory.
+/// `{"default_state": "FL", "custom_layer": n}` (either key missing or null for none) to a new parser's handle:
+/// `{"handle": n}`, or `{"error": ".."}` for a `default_state` that is not a US state, DC or territory, or a
+/// `custom_layer` that is not a handle from `layer_load`.
 fn run_parser_new(json_text: &str) -> String {
     let Ok(Value::Object(m)) = serde_json::from_str::<Value>(json_text) else {
         return json!({ "error": "parser options must be a JSON object" }).to_string();
@@ -63,6 +74,24 @@ fn run_parser_new(json_text: &str) -> String {
         None | Some(Value::Null) => {}
         Some(Value::String(s)) => options = options.default_state(s.as_str()),
         Some(_) => return json!({ "error": "default_state must be a string" }).to_string(),
+    }
+    match m.get("custom_layer") {
+        None | Some(Value::Null) => {}
+        Some(v) => {
+            let layer = v.as_u64().and_then(|i| {
+                LAYERS.with(|ls| {
+                    usize::try_from(i)
+                        .ok()
+                        .and_then(|i| ls.borrow().get(i).copied())
+                })
+            });
+            match layer {
+                Some(l) => options = options.custom_layer(l),
+                None => {
+                    return json!({ "error": "custom_layer is not a loaded layer" }).to_string()
+                }
+            }
+        }
     }
     match Parser::with_options(options) {
         Ok(p) => PARSERS.with(|ps| {
@@ -74,6 +103,58 @@ fn run_parser_new(json_text: &str) -> String {
             json!({ "handle": ps.len() - 1 }).to_string()
         }),
         Err(e) => json!({ "error": e.to_string() }).to_string(),
+    }
+}
+
+/// The text of a layer's files to a layer handle and what the layer holds (see the module notes).
+fn run_layer_load(json_text: &str) -> String {
+    let Ok(Value::Object(m)) = serde_json::from_str::<Value>(json_text) else {
+        return json!({ "error": "the layer files must be a JSON object" }).to_string();
+    };
+    let Some(layer) = m.get("layer").and_then(Value::as_str) else {
+        return json!({ "error": "a layer needs the text of `layer.toml` as `layer`" }).to_string();
+    };
+    let mut src = LayerSources::new(layer);
+    for (key, slot) in [
+        ("aliases", &mut src.aliases),
+        ("overrides", &mut src.overrides),
+        ("places", &mut src.places),
+        ("zips", &mut src.zips),
+    ] {
+        match m.get(key) {
+            None | Some(Value::Null) => {}
+            Some(Value::String(t)) => *slot = Some(t.as_str()),
+            Some(_) => {
+                return json!({ "error": format!("`{key}` must be the text of the file") })
+                    .to_string()
+            }
+        }
+    }
+    match CustomLayer::from_sources(&src) {
+        Ok(l) => {
+            let i = l.info();
+            let counts: serde_json::Map<String, Value> = l
+                .counts()
+                .into_iter()
+                .map(|(what, n)| (what.to_string(), json!(n)))
+                .collect();
+            let handle = LAYERS.with(|ls| {
+                let mut ls = ls.borrow_mut();
+                ls.iter().position(|x| *x == l).unwrap_or_else(|| {
+                    ls.push(l);
+                    ls.len() - 1
+                })
+            });
+            json!({
+                "layer": handle,
+                "name": i.name,
+                "version": i.version,
+                "fingerprint": i.fingerprint,
+                "counts": counts,
+            })
+            .to_string()
+        }
+        Err(e) => json!({ "error": e.to_string(), "problems": e.problems() }).to_string(),
     }
 }
 
@@ -331,6 +412,16 @@ pub unsafe extern "C" fn parse_tokens(ptr: *const u8, len: usize) -> usize {
 pub unsafe extern "C" fn parser_new(ptr: *const u8, len: usize) -> usize {
     let bytes = std::slice::from_raw_parts(ptr, len);
     store(run_parser_new(&String::from_utf8_lossy(bytes)))
+}
+
+/// Load a custom layer from the text of its files, as JSON (see `run_layer_load`).
+///
+/// # Safety
+/// `ptr` must point to `len` initialized bytes.
+#[no_mangle]
+pub unsafe extern "C" fn layer_load(ptr: *const u8, len: usize) -> usize {
+    let bytes = std::slice::from_raw_parts(ptr, len);
+    store(run_layer_load(&String::from_utf8_lossy(bytes)))
 }
 
 /// Use parser `handle` for every later call. Returns 1, or 0 (and selects the default parser) when the handle is
@@ -609,6 +700,63 @@ mod tests {
         assert_ne!(new("{}")["handle"].as_u64().unwrap() as usize, h);
         parser_free(0);
         assert_eq!(parser_select(0), 1);
+    }
+
+    const LAYER: &str = "name = \"county\"\nversion = \"7\"\n";
+    const ALIASES: &str =
+        "[[suffix]]\nabbr = \"TRL\"\nspellings = [\"TRAYL\"]\nevidence = \"invented for the test\"\n";
+
+    #[test]
+    fn a_layer_loads_from_text_and_changes_a_parser() {
+        let files = json!({ "layer": LAYER, "aliases": ALIASES, "places": null }).to_string();
+        let l: Value = serde_json::from_str(&run_layer_load(&files)).unwrap();
+        assert_eq!(
+            (l["name"].as_str(), l["version"].as_str()),
+            (Some("county"), Some("7"))
+        );
+        assert_eq!(l["fingerprint"].as_str().unwrap().len(), 16);
+        assert_eq!(l["counts"], json!({ "suffix spellings": 1 }));
+        // The same content is the same layer handle.
+        let again: Value = serde_json::from_str(&run_layer_load(&files)).unwrap();
+        assert_eq!(again["layer"], l["layer"]);
+
+        let opts = json!({ "custom_layer": l["layer"] }).to_string();
+        let p: Value = serde_json::from_str(&run_parser_new(&opts)).unwrap();
+        let h = p["handle"].as_u64().unwrap() as usize;
+        let input = "123 Oak Trayl, Miami, FL 33101";
+        let layer = CustomLayer::from_sources(&LayerSources::new(LAYER).aliases(ALIASES)).unwrap();
+        let native = Parser::with_options(ParseOptions::new().custom_layer(layer)).unwrap();
+        let want = serde_json::to_value(json::record(&native.parse(input).unwrap())).unwrap();
+        assert_eq!(parser_select(h), 1);
+        let mut got = parsed(input);
+        got.as_object_mut().unwrap().remove("spans");
+        assert_eq!(got, want);
+        assert_eq!(got["components"]["street_suffix"], "TRL");
+        assert_eq!(got["provenance"]["custom_layer"]["name"], "county");
+        parser_free(h);
+        assert!(parsed(input)["provenance"]["custom_layer"].is_null());
+    }
+
+    #[test]
+    fn a_bad_layer_lists_every_problem() {
+        let bad = json!({
+            "layer": LAYER,
+            "aliases": "[[suffix]]\nabbr = \"TRL\"\nspellings = [\"ST\"]\nevidence = \"x\"\n[[unit]]\nabbr = \"NOPE\"\nspellings = [\"AA\"]\nevidence = \"x\"\n",
+        });
+        let e: Value = serde_json::from_str(&run_layer_load(&bad.to_string())).unwrap();
+        assert!(e["error"]
+            .as_str()
+            .unwrap()
+            .starts_with("the custom layer has 2 problems"));
+        assert_eq!(e["problems"].as_array().unwrap().len(), 2);
+        let e = |s: &str| serde_json::from_str::<Value>(&run_layer_load(s)).unwrap();
+        assert!(e("[]")["error"].is_string());
+        assert!(e("{}")["error"].is_string());
+        assert!(e(&json!({ "layer": LAYER, "zips": 5 }).to_string())["error"].is_string());
+        let p: Value = serde_json::from_str(&run_parser_new(r#"{"custom_layer": 999}"#)).unwrap();
+        assert_eq!(p["error"], "custom_layer is not a loaded layer");
+        let p: Value = serde_json::from_str(&run_parser_new(r#"{"custom_layer": "0"}"#)).unwrap();
+        assert!(p["error"].is_string());
     }
 
     #[test]
