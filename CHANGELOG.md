@@ -11,6 +11,8 @@ change to what an input produces needs a new key version.
 
 - **`anonymizer()` and `anonymize()` in the JavaScript package (#886).** The Python `Anonymizer` and `anonymize` over the wasm `anonymize_batch`: `{ text, faithful }` per value, the same output as `doorplate anonymize --seed N`, u64 seeds as a bigint or a decimal string, a random seed from Web Crypto when none is given. The parity fixtures (`tools/js_fixtures.py`) now hold anonymized rows for two seeds. No Rust change.
 
+- **`addressType`, `tag`, `parseTokens` and `parser({ defaultState })` in the JavaScript package (#886).** The Python `address_type`, `tag` and `parse_tokens` (`ParseError` on empty input), and a parser with a state hint that has the same methods and a `free()`. New wasm exports `tag`, `parse_tokens`, `parser_new`, `parser_select` and `parser_free`; the existing exports are unchanged, so the demo works as before. The fixtures add `doorplate parse --tag`, `--usaddress` and `--default-state` output. No parse output or key change.
+
 ### Changed
 
 - **Faster parsing, about 1.9% fewer instructions per parse** (callgrind, 20,000 parses, #875). The check that a lexicon spelling is already a key is inlined at each lookup, and the rewrite for one that is not is kept out of line. Keys, warnings and units are unchanged.

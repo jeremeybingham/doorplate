@@ -1,5 +1,5 @@
 // Compiled by `npm run types` (tsc --noEmit): the declared types must accept normal use of the package.
-import { init, type ParseResult } from "../src/index.js";
+import { init, ParseError, type AddressType, type ParseResult, type Parser } from "../src/index.js";
 
 const dp = await init();
 const r: ParseResult = dp.parse("123 N Main St, Austin TX 78701");
@@ -21,3 +21,14 @@ const many = an.anonymizeMany(["55 Bayview Dr"]);
 const t: string = dp.anonymize("55 Bayview Dr", { seed: 18446744073709551615n });
 dp.anonymize("55 Bayview Dr");
 void [big, one, many, t];
+const kind: AddressType = dp.addressType("PO Box 12, Reno NV 89501");
+const [parts, kindName] = dp.tag("1 Main St, Reno NV 89501");
+const street: string | undefined = parts.StreetName;
+const tokens: [string, string | null][] = dp.parseTokens("1 Main St");
+const fl: Parser = dp.parser({ defaultState: "FL" });
+const st: string | null = fl.defaultState;
+fl.parse("12 Oak Cr, Tampa");
+fl.tag("12 Oak Cr, Tampa");
+fl.free();
+const isParseError: boolean = new ParseError("x") instanceof Error;
+void [kind, kindName, street, tokens, st, isParseError];

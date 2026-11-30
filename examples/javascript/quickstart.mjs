@@ -25,3 +25,13 @@ batch.rows.forEach((row, i) => console.log(`row ${i}:`, row ? row[keyCol] : null
 const a = dp.anonymizer({ seed: 7 });
 for (const { text, faithful } of a.anonymizeMany(["55 Bayview Dr, Tampa FL 33602", "77 Bayview Dr"]))
   console.log("anon:  ", text, faithful ? "(parses the same)" : "(parses differently)");
+
+// usaddress-style views: tag() is [components, type], parseTokens() is [token, label] pairs.
+const [components, type] = dp.tag("PO Box 12, Reno NV 89501");
+console.log("tag:   ", type, JSON.stringify(components));
+console.log("tokens:", JSON.stringify(dp.parseTokens("1 Main St")), dp.addressType("RR 2 Box 14"));
+
+// A parser with a state hint, for a file where every row is in one state and some leave it out.
+const fl = dp.parser({ defaultState: "FL" });
+console.log("hint:  ", fl.parse("12 Oak Cr, Tampa").warnings.join(", "), "| no hint:", dp.parse("12 Oak Cr, Tampa").warnings.join(", "));
+fl.free();

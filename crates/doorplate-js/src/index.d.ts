@@ -72,16 +72,48 @@ export interface Anonymizer {
   anonymizeMany(texts: string[]): Anonymized[];
 }
 
-export interface Doorplate {
-  readonly version: string;
+/** The kind of address, as Python's `address_type()`. */
+export type AddressType = "street" | "po_box" | "rural_route" | "military" | "general_delivery" | "dual" | "unknown";
+
+/** usaddress's type name, the second value of `tag()`. */
+export type UsaddressType = "Street Address" | "PO Box" | "Ambiguous";
+
+/** The parse methods, on the default parser and on one from `parser()`. */
+export interface ParseMethods {
   parse(address: string): ParseResult;
   parseFields(fields: Fields): ParseResult;
   parseBatch(rows: string[], mode?: "line"): BatchResult;
   parseBatch(rows: (string | null)[][], mode: "fields"): BatchResult;
+  /** Throws `ParseError` for input with no address text. */
+  addressType(text: string): AddressType;
+  /** The counterpart of `usaddress.tag()`: values keyed by usaddress label. Throws `ParseError` for empty input. */
+  tag(text: string): [Record<string, string>, UsaddressType];
+  /** The counterpart of `usaddress.parse()`: `label` is null for a token the parse left out. Throws `ParseError` for empty input. */
+  parseTokens(text: string): [string, string | null][];
+}
+
+export interface ParserOptions {
+  /** A USPS code or a state name: a lookup hint when the input names no state. It never fills `state`. */
+  defaultState?: string | null;
+}
+
+export interface Parser extends ParseMethods {
+  readonly defaultState: string | null;
+  /** Release the parser. Using it afterwards throws; a second call does nothing. */
+  free(): void;
+}
+
+export interface Doorplate extends ParseMethods {
+  readonly version: string;
+  /** A parser with settings. Throws `RangeError` for a `defaultState` that is not a US state, DC or territory. */
+  parser(options?: ParserOptions): Parser;
   /** Obfuscation, not anonymity: read the output before you share it. */
   anonymizer(options?: AnonymizeOptions): Anonymizer;
   /** One text, the text only (like Python's `doorplate.anonymize()`). */
   anonymize(text: string, options?: AnonymizeOptions): string;
 }
+
+/** Input with no address text, from `tag`, `parseTokens` and `addressType`. */
+export class ParseError extends Error {}
 
 export function init(source?: Source): Promise<Doorplate>;

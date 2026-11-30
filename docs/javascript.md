@@ -26,6 +26,10 @@ npm test             # node --test, TypeScript check with `npm run types`
 import { init } from "doorplate";
 const dp = await init();                       // once
 const r = dp.parse("123 N Main St Apt 4, Springfield IL 62704");
+const [components, type] = dp.tag("PO Box 12, Reno NV 89501");  // usaddress.tag
+const fl = dp.parser({ defaultState: "FL" });   // a hint for inputs with no state
+fl.parse("12 Oak Cr, Tampa").key;
+fl.free();
 ```
 
 - `parse(text)` returns the record `doorplate parse` prints (components, `warnings`, `key`, `usps`, `reso`,
@@ -41,6 +45,16 @@ const r = dp.parse("123 N Main St Apt 4, Springfield IL 62704");
   anonymizeMany(texts) }`, each result `{ text, faithful }`; `seed` is a bigint, and a seed above 2^53 is passed as a
   bigint or a decimal string. Without a seed it is random (Web Crypto). Obfuscation, not anonymity:
   [anonymizing.md](anonymizing.md).
+- `addressType(text)`, `tag(text)` and `parseTokens(text)` are the Python `address_type`, `tag` and
+  `parse_tokens`: the kind of address (`street`, `po_box`, `rural_route`, `military`, `general_delivery`, `dual`,
+  `unknown`), usaddress's `[components, type]` and its `[token, label][]` (`label` is `null` for a token the parse
+  left out). They are `doorplate parse --tag` and `--usaddress` (see [usaddress-compat.md](usaddress-compat.md)).
+  Unlike `parse`, they throw `ParseError` (exported) on input with no address text.
+- `parser({ defaultState })` is a parser with settings, the Python `Parser(default_state=...)`: `defaultState` is a
+  USPS code or a state name used as a lookup hint when the input names no state (it never fills `state`); anything
+  else throws a `RangeError`. The parser has every method above except the anonymizer, plus `defaultState` and
+  `free()`. A parser holds tables in the wasm memory until `free()`; using it after that throws. The top-level
+  methods are the default parser, which needs no freeing.
 - `version` is the parser's version.
 
 ## Loading the wasm
@@ -57,5 +71,4 @@ package loads no third-party script; its only network use is fetching its own `.
 
 ## Not in this package yet
 
-A CommonJS build, Python-parity helpers (`addressType`, `tag`, `parseTokens`, `defaultState`, custom layers)
-and a recipe for edge runtimes. They are planned in #886. The release is `release-npm.yml` (trusted publishing, provenance), run by a `v*` tag with the other two release workflows.
+A CommonJS build, custom layers (`customLayer`) and a recipe for edge runtimes. They are planned in #886. The release is `release-npm.yml` (trusted publishing, provenance), run by a `v*` tag with the other two release workflows.
