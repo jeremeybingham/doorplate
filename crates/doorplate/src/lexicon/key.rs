@@ -34,6 +34,7 @@ const CLASS: [u8; 256] = {
 /// lowercase letters, periods or whitespace other than single inner spaces),
 /// which is the common case for tokens of upper-case input. Lookups use this
 /// to skip an allocation per call.
+#[inline]
 pub fn normalize_key_cow(s: &str) -> std::borrow::Cow<'_, str> {
     let b = s.as_bytes();
     // One pass over a byte-class table: 1 marks a byte a key would change
@@ -54,6 +55,8 @@ pub fn normalize_key_cow(s: &str) -> std::borrow::Cow<'_, str> {
     std::borrow::Cow::Owned(normalize_slow(s))
 }
 
+#[cold]
+#[inline(never)]
 fn normalize_slow(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     let mut pending_space = false;
