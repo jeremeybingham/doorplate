@@ -8,5 +8,5 @@
     "skipLibCheck": true,
     "lib": ["es2022", "dom"]
   },
-  "include": ["types.ts"]
+  "include": ["types.ts", "types-cjs.cts"]
 }

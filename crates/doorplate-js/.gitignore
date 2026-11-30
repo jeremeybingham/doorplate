@@ -1,3 +1,5 @@
 doorplate.wasm
 node_modules/
 *.tgz
+src/index.cjs
+src/index.d.cts
