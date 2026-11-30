@@ -32,7 +32,7 @@ Node 18 or newer, with `import` or `require` (an ES module plus a CommonJS build
 Next) pick up `doorplate.wasm` through `new URL(..., import.meta.url)`.
 
 **Size and speed:** the package is 2.1 MB packed (5.9 MB unpacked, 1.6 MB with brotli), mostly place and street
-tables. In Node, init takes about 22 ms, one `parse` about 53 µs, and `parseBatch` about 23 µs a row.
+tables. In Node, init takes about 29 ms, one `parse` about 53 µs, and `parseBatch` about 23 µs a row.
 
 Guide: [JavaScript](https://doorplate.readthedocs.io/en/latest/javascript/); custom layers: [Custom layers](https://doorplate.readthedocs.io/en/latest/custom-layers/). The records, the key and the
 warning codes are the same as the command line and Python.

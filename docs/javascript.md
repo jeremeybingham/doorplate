@@ -143,6 +143,6 @@ Report one that fails on [the issue tracker](https://github.com/jeremeybingham/d
 
 ## Size, speed, privacy
 
-2.1 MB packed, 5.9 MB unpacked, 1.6 MB brotli; init about 22 ms; one `parse` about 53 µs, `parseBatch` about
-23 µs a row (Node 20, 2026-11-24, `docs/speed-and-size.md` has the native figures). Nothing is uploaded and the
+2.1 MB packed, 5.9 MB unpacked, 1.6 MB brotli; init about 29 ms; one `parse` about 53 µs, `parseBatch` about
+23 µs a row (Node 20, 0.7.3, 2026-11-30, `docs/speed-and-size.md` has the native figures). Nothing is uploaded and the
 package loads no third-party script; its only network use is fetching its own `.wasm` in a browser.

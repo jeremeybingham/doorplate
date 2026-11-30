@@ -140,7 +140,7 @@ for `parse_many` on the same strings (an older run on all 14 threads, not repeat
 | `doorplate` CLI binary (release, as built) | 6.8 MB (6.6 MB stripped) |
 | `doorplate` wheel (abi3, one wheel per platform) | 2.5 MB (6.6 MB unpacked) |
 | The extension module inside it | 6.4 MB |
-| The npm package (`crates/doorplate-js`), packed | 2.1 MB (5.9 MB unpacked); the `.wasm` is 5.9 MB, 2.1 MB gzipped and 1.6 MB brotli, mostly the place and street tables (sizes with custom layers, 2026-11-30). In Node 20 (4,000 inputs, best of 5, three runs): init 22 ms, first parse 0.3 ms, `parse` about 53 µs a row, `parseBatch` about 23 µs a row (0.7.2, 2026-11-24) |
+| The npm package (`crates/doorplate-js`), packed | 2.1 MB (5.9 MB unpacked); the `.wasm` is 5.9 MB, 2.1 MB gzipped and 1.6 MB brotli, mostly the place and street tables (sizes with custom layers, 2026-11-30). In Node 20 (4,000 inputs, every 14th input of the suite's `doorplate` file, one pinned CPU, best of 5, three runs): init 29 ms, first parse 0.3 ms, `parse` about 53 µs a row, `parseBatch` about 23 µs a row (0.7.3, 2026-11-30) |
 | `usaddress` and its dependencies, installed | 4.8 MB (the model is 0.1 MB; the rest is python-crfsuite) |
 
 The binary and the extension are 1.5 MB larger than in 0.6.1 (5.2 to 6.7 MB, 4.8 to 6.3 MB): from 0.6.2 `build.rs` writes the place and
