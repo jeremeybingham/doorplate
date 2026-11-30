@@ -10,8 +10,8 @@ the [live demo](https://jeremeybingham.github.io/doorplate/demo/) runs) with a s
 npm install doorplate
 ```
 
-Node 18 or newer; ES modules only (`import`, not `require`, although Node 22 can `require()` an ES module). Nothing
-else is installed: the package has no dependencies and no install scripts.
+Node 18 or newer. The package is an ES module with a CommonJS build beside it, so both `import` and `require` work
+(see [CommonJS](#commonjs)). Nothing else is installed: the package has no dependencies and no install scripts.
 
 ## Build from the repository
 
@@ -21,6 +21,10 @@ npm install          # the one dev dependency is TypeScript, for the type check
 npm run build:wasm   # cargo build -p doorplate-wasm ... and copy the .wasm next to the package
 npm test             # node --test, TypeScript check with `npm run types`
 ```
+
+`npm test`, `npm run types` and `npm pack` first run `npm run build:cjs` (`build-cjs.mjs`), which writes the
+CommonJS files from `src/index.js` and `src/index.d.ts`; they are generated, not committed. The release is
+`release-npm.yml` (trusted publishing, provenance), run by a `v*` tag with the other two release workflows.
 
 ```js
 import { init } from "doorplate";
@@ -89,12 +93,56 @@ rb.parse("120 Fern Hollow Trayl, Fern Holow, WA 98991").key;  // "k6:S|120||FERN
 import.meta.url))` in a browser or bundler (checked with Vite). Pass your own source for anything else:
 `init(bytes)`, `init(webAssemblyModule)`, `init(url)` or `init(fetch(url))`.
 
+## CommonJS
+
+```js
+const { init } = require("doorplate");
+init().then((dp) => console.log(dp.parse("1 Main St, Reno NV 89501").key));
+```
+
+`require("doorplate")` loads `src/index.cjs` (types `src/index.d.cts`) through the package's `require` export
+condition; `import` loads the ES module. Both have the same names and the same results (the tests check the CommonJS
+build against the native records on Node 18, 20 and 22). `init()` is async in both. The two builds are separate
+module instances, so an `instanceof` check against `ParseError` or `LayerError` must use the class from the same
+build that threw it. The CommonJS file is for Node (it reads `doorplate.wasm` through `node:fs`); bundlers and edge
+runtimes use the ES module.
+
+## Edge runtimes
+
+Where the runtime has no file system, give `init()` the wasm yourself. The package exports the file as
+`doorplate/doorplate.wasm`.
+
+- **Cloudflare Workers.** Wrangler bundles a `.wasm` import as a `WebAssembly.Module` with no extra configuration:
+
+  ```js
+  import { init } from "doorplate";
+  import wasm from "doorplate/doorplate.wasm";
+
+  const dp = await init(wasm);
+  export default {
+    async fetch(request) {
+      const text = new URL(request.url).searchParams.get("q") ?? "";
+      return Response.json(dp.parse(text));
+    },
+  };
+  ```
+
+  On 2026-11-30 the [Workers limits page](https://developers.cloudflare.com/workers/platform/limits/) gave a
+  64 MiB uncompressed Worker size on both the Free and the Paid plan and no compressed limit, so the 5.9 MB
+  `.wasm` fits. Memory is 128 MB per isolate.
+- **Deno.** `import { init } from "npm:doorplate";` then `await init()`, which reads the packaged file through
+  Deno's `node:fs` (it needs read permission for Deno's npm cache). Otherwise pass the bytes:
+  `init(await Deno.readFile(path))`.
+- **Vercel Edge Functions.** Import the module form, `import wasm from "doorplate/doorplate.wasm?module";`, and
+  pass it to `init(wasm)` as in the Workers recipe. Vercel's Node.js runtime needs nothing special: `init()` as in
+  Node.
+
+What was run: `init(WebAssembly.Module)` and `init(bytes)` are in the package tests (Node). The three recipes
+themselves were **not** run in Workers, Deno or Vercel; they follow each runtime's documented way to load wasm.
+Report one that fails on [the issue tracker](https://github.com/jeremeybingham/doorplate/issues).
+
 ## Size, speed, privacy
 
 2.1 MB packed, 5.9 MB unpacked, 1.6 MB brotli; init about 22 ms; one `parse` about 53 µs, `parseBatch` about
 23 µs a row (Node 20, 2026-11-24, `docs/speed-and-size.md` has the native figures). Nothing is uploaded and the
 package loads no third-party script; its only network use is fetching its own `.wasm` in a browser.
-
-## Not in this package yet
-
-A CommonJS build and a recipe for edge runtimes. They are planned in #886. The release is `release-npm.yml` (trusted publishing, provenance), run by a `v*` tag with the other two release workflows.

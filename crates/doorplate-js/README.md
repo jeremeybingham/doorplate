@@ -27,7 +27,8 @@ dp.parser({ customLayer: layer }).parse("7 Cedar Trayl, Fern Hollow WA");
 ```
 
 `init()` takes an optional source (bytes, a `WebAssembly.Module`, a URL or a `Response`) for runtimes that cannot
-read a sibling file, such as Cloudflare Workers. Node 18 or newer; ES modules only. Bundlers (Vite, webpack 5,
+read a sibling file, such as Cloudflare Workers ([edge recipes](https://doorplate.readthedocs.io/en/latest/javascript/#edge-runtimes)).
+Node 18 or newer, with `import` or `require` (an ES module plus a CommonJS build). Bundlers (Vite, webpack 5,
 Next) pick up `doorplate.wasm` through `new URL(..., import.meta.url)`.
 
 **Size and speed:** the package is 2.1 MB packed (5.9 MB unpacked, 1.6 MB with brotli), mostly place and street

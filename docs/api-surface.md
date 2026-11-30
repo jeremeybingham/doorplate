@@ -33,7 +33,7 @@ The differences are deliberate: RESO uses its own Data Dictionary names, and Rus
   (`__init__.pyi`) change in the same change as the API.
 - **JavaScript.** The names are camelCase (`parseFields`, `parseBatch`, `addressType`, `parseTokens`, `defaultState`, `loadLayer`, `customLayer`); the records are the CLI JSON.
   `parse` and `parseFields` return `{ input, error }` for an empty address; `tag`, `parseTokens` and `addressType` throw `ParseError`, as Python does; a
-  bad `defaultState` throws `RangeError`; a layer with problems throws `LayerError` with `problems`, as Python's does. The types are `src/index.d.ts` ([`javascript.md`](javascript.md)).
+  bad `defaultState` throws `RangeError`; a layer with problems throws `LayerError` with `problems`, as Python's does. The types are `src/index.d.ts`. `import` and `require` both work and export the same names; the CommonJS build (`src/index.cjs`, `src/index.d.cts`) is generated from the ES module ([`javascript.md`](javascript.md)).
 - **Command line.** Subcommands, flags and JSON keys are stable; exit codes are 0 success, 1 a usage error, 2 an empty address. The CSV has no
   `addr_usps_line2` (it would always be empty). JSON key order is not a promise beyond "`input` first".
 - **Warning codes** are stable snake_case strings and `Warning` is `#[non_exhaustive]`: new codes may be added in a minor release, so consumers must not treat
