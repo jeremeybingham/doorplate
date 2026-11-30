@@ -7,6 +7,10 @@ change to what an input produces needs a new key version.
 
 ## [Unreleased]
 
+### Changed
+
+- **Faster parsing, about 1.9% fewer instructions per parse** (callgrind, 20,000 parses, #875). The check that a lexicon spelling is already a key is inlined at each lookup, and the rewrite for one that is not is kept out of line. Keys, warnings and units are unchanged.
+
 ## [0.7.2] - 2026-11-24
 
 No parse output and no match key changed: `k6` keys are the same as in 0.7.1 and 0.7.0.
