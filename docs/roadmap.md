@@ -4,7 +4,7 @@ What is planned, what waits, and what is not planned. Priorities follow the data
 addresses `doorplate` sees, the sooner the items below can happen ([Sharing messy data](../CONTRIBUTING.md#sharing-messy-data)).
 Labels, milestones and ordering: [`backlog.md`](backlog.md). What each release changed is in [`CHANGELOG.md`](../CHANGELOG.md).
 
-**Last reviewed 2026-11-30.** 0.7.0 is the first **beta** and cuts the `k6`; 0.7.1, 0.7.2 and 0.7.3 have no key change; 0.7.2 adds the npm package and 0.7.3 completes it. Next: 0.8.0 (the `k7`).
+**Last reviewed 2026-12-05.** 0.7.0 is the first **beta** and cuts the `k6`; 0.7.1, 0.7.2 and 0.7.3 have no key change; 0.7.2 adds the npm package and 0.7.3 completes it. Next: 0.8.0 (the `k7`).
 Open trackers: #724 and #332 (closed with the 0.7.0 release), #761 (glued strings, Later), #417 (decided against).
 
 ## Stability: beta from 0.7.0
@@ -50,6 +50,20 @@ First the four small regressions the 0.7.0 key comparison found, each with a few
 - #821 a military line with `PO BOX` on line 2 loses the military form; a wrong `missing_street_number` on route lines.
 - #822 `PO BOX POBOX 123` and `PO BOX HC 2 BOX 1234` fall back to a street key.
 - #823 `SP` before a numbered highway becomes the street name.
+
+Then the rules from the 0.8.0 assessment (2026-12-05), where the counts are automatic shape checks, not reviews:
+
+- #900 a numbered street with a one-letter direction on line 2 under a name line (1,758 NY corps rows), and #901 a first line
+  that starts with a unit word (270); #902 the one-line form, the class where doorplate trails usaddress and libpostal most in
+  the [parser showdown](https://github.com/jeremeybingham/address-parser-showdown).
+- #903 two street addresses on one line (1,540 rows over six sources); #904 a bare repeated unit value; #905 a floor line read into the city.
+- #906 a ZIP-to-postal-city table from the National Address Database, for the `zip_city` check and the one-line city boundary.
+
+Measurement work for the release: #907 the share of wrong parses that carry a warning, as a benchmark figure; #908 a search
+for rows where usaddress and libpostal agree and doorplate differs, as the source of the next rules. The showdown's
+gold for NAD rows with several sub-address fields is settled first (address-parser-showdown#65, #66), so the 0.8.0 figures
+are quoted on the corrected gold. Opt-in output for a 0.7.x release: #909 the runner-up reading at close decisions.
+Research, Later: #910 compare a few full readings at ambiguous points.
 
 Other rules leave Later when a review measures them at P2 or above ([`backlog.md`](backlog.md), "Ordering by how common").
 
