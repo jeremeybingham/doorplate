@@ -989,6 +989,12 @@ NO_PROBE = {
     822: "found by the 0.7.0 release key comparison (#810), sized from it (about 53 rows), not a probe",
     823: "found by the 0.7.0 release key comparison (#810), sized from it (5 Netsyms sample rows), not a probe",
     824: "found reading the 0.7.0 release key comparison (#810), sized from it (about 520 Netsyms sample rows), not a probe; Later until it has a source",
+    900: "found in the 0.8.0 assessment (2026-12-05), sized by an automatic shape count over NY corps (1,758 of 5,029 rows), not a probe",
+    901: "found in the 0.8.0 assessment (2026-12-05), sized by an automatic shape count over NY corps (270 of 404 rows), not a probe",
+    902: "found in the 0.8.0 assessment (2026-12-05) from the showdown named-place class; unmeasured in the sources, a probe comes with the count (first step of the issue)",
+    903: "found in the 0.8.0 assessment (2026-12-05), sized by an automatic shape count over six sources (1,540 rows), not a probe",
+    904: "found in the 0.8.0 assessment (2026-12-05) from NAD showdown cards; waits on the showdown convention (address-parser-showdown#65), unmeasured",
+    905: "found in the 0.8.0 assessment (2026-12-05) from an invented check; unmeasured, a probe waits until the issue is promoted",
     578: "a convention question, not a text shape: the letter after a house number is documented in docs/usaddress-compat.md and docs/benchmarks.md (#586 R8, #603)",
 }
 NOT_A_SHAPE_LABELS = ("tracker", "area:docs", "area:tooling", "area:api", "area:architecture")
