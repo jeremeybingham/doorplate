@@ -106,6 +106,33 @@ Use invented examples only.
 - File names must differ by more than case: macOS and Windows file systems are case-insensitive (`done/` and `DONE` once broke CI).
 - Small commits. A pull request holds a reasonable number of related changes (split unrelated work), with a short explanation of why.
 
+## Pitfalls
+
+Mistakes that were made more than once. Read the group that matches your change.
+
+**Rules and the corpus.**
+- Corpus ids carry the file's prefix and are unique across files: grep `"id": "xx-` before choosing a prefix.
+- Run `cargo test -p doorplate --test corpus` (it includes the USPS round trip, `usps_output_round_trips_to_the_same_key`) and `tools/corpus/emit_expect.py --check` before measuring: `emit_expect.py` is a second implementation of the key and dual rules, and CI fails until it follows a rule that changes them. A widened rule breaks the "unchanged" cases of earlier decisions first.
+- A new warning code touches `types.rs` (the enum, the `ALL` count, `code`), `docs/warnings.md`, the demo page's list and the changelog, and every corpus case with that shape (`warnings` are hand-labelled).
+- A rule that moves text between fields must remap the span fields. A rule that drops a token between two tagged tokens must handle every reader of `i - 1` and the assembler.
+- A new `area:rules` issue needs a probe or a `NO_PROBE` reason in `tools/harness/probes.py`, or `probes.py --coverage` fails.
+- Quote counts from the measurement, not from the issue: issue figures (rows, keys, "no key change") were wrong several times. Read the changed keys by field and masked shape before opening the PR.
+- Review cards show the one-line parse: check `parse_fields` before sizing a rule from a card. Strings shortened from real cards are not invented; make up the street and number.
+
+**Speed.**
+- Re-measure an issue's estimate before promising it, and quote the guard's figure (`tools/perf/callgrind_guard.sh`). Stub the code path first to get a ceiling; cut call counts before rewriting a hot function; on a per-token path put cheap byte tests before any lexicon lookup (the guard fails above +1%).
+- The measurement and guard scripts build `HEAD`: commit first, and do not edit the tree or switch branches while they run (use a `git worktree` for other work).
+
+**Code and CLI.**
+- The MSRV is 1.80: `Option::is_none_or` (1.82) fails the lint, use `map_or(true, ..)`. CI's clippy is newer than a local one.
+- `crates/doorplate-cli/src/json.rs` is shared with the wasm crate by `#[path]`: a signature change there breaks the wasm build.
+- A new CLI option needs the usage block in `docs/cli.md` regenerated from `doorplate --help`. JavaScript examples are not run by CI: run them by hand.
+- A key prefix change reaches `.github/workflows/ci.yml` and the `tools/` test fixtures as well as the Rust tests.
+
+**Docs and trackers.**
+- After removing a section, grep every tracked file for its anchor and its name: tools, tests and code comments quote section names. Read `mkdocs build --strict`'s WARNING lines; a `| tail` hides its exit status.
+- `tools/docs/issue_states.py` checks only the first `#N` on a tracker line: put a done issue on its own `- [x]` line. Tracker checkboxes lag the merges: check `git log origin/main` before calling work open.
+
 ## Releasing
 
 Maintainers only. The release issue for a version is the checklist. A 0.5.x patch is cut from `release/0.5.x`, not from `main` (which carries the unreleased key changes): cherry-pick the fix there, run the steps below, and port the CHANGELOG entry back to `main`. In order:
