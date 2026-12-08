@@ -44,7 +44,7 @@ all is an error. The match key is versioned (`k6:`); store the prefix with store
 Report security problems privately ([`SECURITY.md`](SECURITY.md)); conduct is covered by
 [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md). For everything else start with
 [`CONTRIBUTING.md`](CONTRIBUTING.md): reporting a misparse, fixing a parsing bug, data
-changes, and the rules for code. The golden corpus
+changes, the rules for code and the pitfalls met more than once. The golden corpus
 ([`docs/tests/corpus.md`](docs/tests/corpus.md)) is the regression suite; every
 parsing bug fixed gets a case. Open issues are the backlog (organized as `docs/backlog.md` says).
 
